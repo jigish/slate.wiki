@@ -1,1 +1,3 @@
-Welcome to the slate wiki!
+Welcome to the Slate wiki!
+
+[Example configs]
