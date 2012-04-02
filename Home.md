@@ -1,3 +1,3 @@
 Welcome to the Slate wiki!
 
-[Example configs](example configs)
+[Example Configs](Example-Configs)
