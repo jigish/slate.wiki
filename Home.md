@@ -1,3 +1,3 @@
 Welcome to the Slate wiki!
 
-[Example Configs](Example-Configs)
+[Example Configs](https://github.com/jigish/slate/wiki/Example-Configs)
