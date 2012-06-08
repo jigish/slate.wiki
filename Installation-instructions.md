@@ -2,6 +2,8 @@ This page contains instructions to install slate.
 
 ## Using the App Store
 
+[Coming Soon!](https://github.com/jigish/slate/issues/33)
+
 ## Using Git
 
 In a terminal (where ${CODE} is the directory where you would like to keep the slate codebase):
