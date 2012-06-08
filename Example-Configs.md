@@ -6,4 +6,10 @@
 
 ## Inline Examples
 
-Under Construction...
+### Moving
+
+### Resizing
+
+### Focusing
+
+### Automagic Stuff
