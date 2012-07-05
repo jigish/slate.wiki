@@ -1,8 +1,8 @@
 This page contains instructions to install slate.
 
-## Using the App Store
+## Direct Download
 
-[Coming Soon!](https://github.com/jigish/slate/issues/33)
+[Download Here](https://slate.ninjamonkeysoftware.com/versions/slate-latest.tar.gz) (Slate.app packaged as .tar.gz)
 
 ## Using Git
 
@@ -12,19 +12,9 @@ In a terminal (where ${CODE} is the directory where you would like to keep the s
 cd ${CODE}
 git clone git://github.com/jigish/slate.git
 cd /Applications
-ln -s ${CODE}/slate/build/Release/Slate.app
+cp -r ${CODE}/slate/build/Release/Slate.app .
 ```
 
-To update:
+## Upgrading Slate
 
-```
-cd ${CODE}/slate
-git pull
-```
-
-## Direct Download from Github
-
-1. Download as a [zip](https://github.com/jigish/slate/zipball/master) or [tarball](https://github.com/jigish/slate/tarball/master)
-2. Extract the downloaded archive
-3. Copy build/Release/Slate.app to you Applications folder
-4. To update, just redo steps 1-3
+Versions 1.0.0+ use [Sparkle](http://sparkle.andymatuschak.org/). Just click on the "Check for Updates..." item in the menu.
