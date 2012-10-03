@@ -2,7 +2,8 @@ This page contains instructions to install slate.
 
 ## Direct Download
 
-[Download Here](http://slate.ninjamonkeysoftware.com/versions/slate-latest.tar.gz) (Slate.app packaged as .tar.gz)
+[Download Here](http://slate.ninjamonkeysoftware.com/Slate.dmg) (Slate.app within a `.dmg`)
+[Or Here](http://slate.ninjamonkeysoftware.com/versions/slate-latest.tar.gz) (Slate.app packaged as `.tar.gz`)
 
 ## Using Git
 
