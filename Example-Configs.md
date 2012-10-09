@@ -22,7 +22,7 @@ layout 2monitors 'Mail':REPEAT                  hide current
 ### Sequence Chains
 ```
 ### use sequences, focus, and pipes to switch 2 vertically split windows back and forth
-```bind 4:ctrl sequence push left bar-resize:screenSizeX/2 > focus right > push right bar-resize:screenSizeX/2 > push left > push right | push left
+bind 4:ctrl sequence push left bar-resize:screenSizeX/2 > focus right > push right bar-resize:screenSizeX/2 > push left > push right | push left
 ```
 
 ### Moving
