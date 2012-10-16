@@ -13,10 +13,10 @@
 layout 2monitors 'Google Chrome':SORT_TITLE     ${1-main} | ${2-right} > hide current
 
 ### hide all instances of an app
-layout 2monitors 'Mail':REPEAT                  hide current
+layout 2monitors 'Mail':REPEAT                  resize +0 +0 > hide current
 
 ### hide the second instance of an app
-layout 2monitors 'Mail':SORT_TITLE              show current | hide current
+layout 2monitors 'Mail':SORT_TITLE              resize +0 +0 > show current | resize +0 +0 > hide current
 ```
 
 ### Sequence Chains
