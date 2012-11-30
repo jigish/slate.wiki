@@ -29,6 +29,16 @@ layout 2monitors 'Mail':SORT_TITLE              nudge +0 +0 > show current | nud
 bind 4:ctrl sequence push left bar-resize:screenSizeX/2 > focus right > push right bar-resize:screenSizeX/2 > push left > push right | push left
 ```
 
+### Fullscreen hacks
+
+Slate doesn't handle applications in 'fullscreen' mode very well out of the box. The [following applescript](https://gist.github.com/4175461) file will allow you to get an application out of fullscreen mode before doing subsequent operations on the app.
+
+In the example below the file has been saved to ~/scripts/makeFullScreen.scpt - the example will take Chrome out of full screen mode and move it to the left part of the screen:
+
+```
+bind v:alt;cmd sequence shell wait path:~/scripts '/usr/bin/osascript -l AppleScript makeFullScreen.scpt Chrome false' | focus 'Chrome' | move screenOriginX;screenOriginY screenSizeX/2;screenSizeY
+```
+
 ### Moving
 
 ### Resizing
