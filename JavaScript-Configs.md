@@ -76,7 +76,7 @@ The `slate` object is aliased to `S`. For example, instead of calling `slate.log
 
 ### `slate.config` ###
 
-**Alias:** `slate.cfg` or `S.cfg`
+**Alias:** `slate.cfg`, `S.config` or `S.cfg`
 
 ```
 slate.config(name, value);
