@@ -138,7 +138,7 @@ Here is the [original-style config reference](https://github.com/jigish/slate/bl
 slate.bind(keystroke, action, repeat)
 ```
 
-- `repeat` - whether to repeat this operation when a binding for this operation is held. if `undefined`, the config `repeatOnHoldOps` will be used to determine if this operation should be repeated. Must be `undefined` or a Boolean.
+- `repeat` - whether to repeat this binding if the keystroke is held. if `undefined`, the config `repeatOnHoldOps` will be used to determine if this operation should be repeated. Must be `undefined` or a Boolean.
 
 ### `slate.bindAll` ###
 
