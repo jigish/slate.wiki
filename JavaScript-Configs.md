@@ -113,7 +113,7 @@ var object = slate.operation(name, params, repeat);
 
 - `object` - the created operation. can be used to reference this operation in other APIs.
 - `name` - the operation name. e.g. "move". This must be a String.
-- `params` - the operation's parameters. This must be a Hash. More information on the parameters that each operation takes can be found [here](https://github.com/jigish/slate/wiki/Operations).
+- `params` - the operation's parameters. This must be a Hash. More information on the parameters that operations take can be found [here](https://github.com/jigish/slate/wiki/Operations).
 - `repeat` - whether to repeat this operation when a binding for this operation is held. if `undefined`, the config `repeatOnHoldOps` will be used to determine if this operation should be repeated. Must be `undefined` or a Boolean.
 
 Here is  [list of possible operations](https://github.com/jigish/slate/wiki/Operations).
