@@ -66,6 +66,8 @@ In the `.slate.js` file you will have access to the following global objects:
 - `slate` - the API to access Slate
 - `_` - [Underscore.js](http://underscorejs.org/)
 
+In `.slate.js`, if an exception is thrown, Slate will stop executing and show an alert.
+
 ## The `slate` JavaScript Object ##
 
 The `slate` object serves two purposes: configuring Slate and accessing information about the your environment and windows.
@@ -207,6 +209,17 @@ slate.default(screenConfig, action);
 Here is an [in depth explanation of defaults](https://github.com/jigish/slate/wiki/Defaults).
 
 ### `slate.source` ###
+
+Load another Slate configuration file.
+
+**Alias:** `S.source` or `S.src`
+
+```
+var success = slate.source(filepath);
+```
+
+- `success` - `true` if the file was sourced, `false` if not (an error occurred).
+- `filepath` - the complete path to the file to source. can have `"~/"` as a prefix. must be a string.
 
 ## `slate` Info APIs ##
 
