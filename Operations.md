@@ -32,24 +32,47 @@ var move = slate.operation("move", {
 slate.bind("pad1:ctrl", move);
 ```
 
-Will bind the keystroke ctrl-numpad1 to moving the window to the screen at index `1` with top-left coordinate `screenOriginX,screenOriginY` and size `100,100`
+Will bind the keystroke ctrl+numpad1 to moving the window to the screen at index `1` with top-left coordinate `screenOriginX,screenOriginY` and size `100,100`
 
 **Note:** Remember to offset with `screenOriginX` in your `topLeftX` and `screenOriginY` in your `topLeftY` when using the `screen` option (or when using multiple screens in general) or your move operation will offset from the default origin `(0,0)` which is the origin of screen `0`.
 
-#### resize ####
-Resize the window (keeping top-left the same): `resize x y anchor`
+#### Available Configs ####
 
-        x = amount to resize width either as a percent or a hard value (+10% or -100)
-        y = amount to resize height either as a percent or a hard value (+10% or -100)
-        anchor = (optional) which corner to anchor on top-left|top-right|bottom-left|bottom-right (default is top-left)
+Global configs only. No Operation specific configs available.
 
-    Example:
+## `resize` ##
+Resize the window:
 
-        bind right:ctrl resize +10% +0
+```
+var resize = slate.operation("resize", {
+  "width" : width,
+  "height" : height,
+  "anchor" : anchor
+});
+```
 
-    Will bind the keystroke ctrl-rightarrow to increase the width the current window by `10%`.
+- `width` - amount to resize width either as a percent or a hard value (e.g. `"+10%"` or `"-100"`). can be a String or a function that returns a String.
+- `height` - amount to resize height either as a percent or a hard value (e.g. `"+10%"` or `"-100"`). can be a String or a function that returns a String.
+- `anchor` - (optional) which corner to anchor on. can be a String with one of `"top-left"`, `"top-right"`, `"bottom-left"`, `"bottom-right"` or a function that returns on of them. (default is `"top-left"`)
 
-    **Note:** ctrl-rightarrow is used by default in Mac OS X by spaces. Be sure to turn these bindings off if you want to use them in Slate.
+**Example:**
+
+```
+var resize = slate.operation("resize", {
+  "width" : "+10%",
+  "height" : "+0"
+});
+slate.bind("right:ctrl", move);
+```
+
+Will bind the keystroke ctrl+rightarrow to increase the width the current window by `10%` of the current screen size.
+
+**Note:** ctrl+rightarrow is used by default in Mac OS X by spaces. Be sure to turn these bindings off if you want to use them in Slate.
+
+#### Available Configs ####
+
+Global configs and:
+- `resizePercentOf`
 
 #### push ####
 Push the window to the edge of the screen: `push direction style`
