@@ -1,7 +1,5 @@
 This page lists all Slate operations.
 
-## _ ##
-
 # Basics #
 
 ## Free Form ##
@@ -173,17 +171,6 @@ Will bind the keystroke ctrl-shift-leftarrow to nudge the window `100` pixels to
 Global configs and:
 - `nudgePercentOf`
 
-***
-***
-
-# UNDER CONSTRUCTION BELOW THIS LINE #
-
-***
-***
-
-
-
-
 ## `throw` ##
 
 #### Throw the window to any screen's origin ####
@@ -216,6 +203,22 @@ slate.bind("pad1:alt,ctrl", throw);
 ```
 
 Will bind the keystroke alt-ctrl-numpad1 to throw the window to the 2nd screen and resize it to fit that screen
+
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
+
+***
+***
+
+# UNDER CONSTRUCTION BELOW THIS LINE #
+
+***
+***
+
+
+
+
 
 ## `corner` ##
 Move/Resize the window into a corner: `corner direction style`
