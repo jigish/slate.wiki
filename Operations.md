@@ -1,23 +1,40 @@
 This page lists all Slate operations.
 
 ### `move` ###
-Move/Resize the window any which way: `move topLeftX;topLeftY sizeX;sizeY screen`
+Move/Resize the window any which way: 
 
-        topLeftX = top left x coordinate of the window's desired position (can be an expression)
-        topLeftY = top left y coordinate of the window's desired position (can be an expression)
-        sizeX = width of the window's desired position (can be an expression)
-        sizeY = height of the window's desired position (can be an expression)
-        screen = (optional) the reference to the screen of the window's desired position.
-                 If this is not specified, it will default to the screen the window is currently on.
-                 See the table at the beginning of the Operation section for more information.
+```
+var move = slate.operation("move", {
+  "x" : topLeftX,
+  "y" : topLeftY,
+  "width" : width,
+  "height" : height,
+  "screen" : screen
+});
+```
 
-    Example:
+- `topLeftX` - top left x coordinate of the window's desired position. can be a string expression, a number or a function that returns one of them.
+- `topLeftY` - top left y coordinate of the window's desired position. can be a string expression, a number or a function that returns one of them.
+- `width` - width of the window's desired position. can be a string expression, a number or a function that returns one of them.
+- `height` - height of the window's desired position. can be a string expression, a number or a function that returns one of them.
+- `screen` - (optional) the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. Can be a String reference, screen object, or a function that returns a String reference. Check [this page](https://github.com/jigish/slate/wiki/Screen-Object) for more information about screen objects and screen references.
 
-        bind pad1:ctrl move 0;0 100;100 1
+**Example:**
 
-    Will bind the keystroke ctrl-numpad1 to moving the window to the screen at index `1` with top-left coordinate `0,0` and size `100,100`
+```
+var move = slate.operation("move", {
+  "x" : 0,
+  "y" : 0,
+  "width" : 100,
+  "height" : 100,
+  "screen" : "1"
+});
+slate.bind("pad1:ctrl", move);
+```
 
-    **Note:** Remember to offset with `screenOriginX` in your `topLeftX` and `screenOriginY` in your `topLeftY` when using the `screen` option (or when using multiple screens in general) or your move operation will offset from the default origin `(0,0)` which is the origin of screen `0`.
+Will bind the keystroke ctrl-numpad1 to moving the window to the screen at index `1` with top-left coordinate `0,0` and size `100,100`
+
+**Note:** Remember to offset with `screenOriginX` in your `topLeftX` and `screenOriginY` in your `topLeftY` when using the `screen` option (or when using multiple screens in general) or your move operation will offset from the default origin `(0,0)` which is the origin of screen `0`.
 
 #### resize ####
 Resize the window (keeping top-left the same): `resize x y anchor`
