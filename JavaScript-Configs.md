@@ -303,6 +303,18 @@ Here is a description of the JavaScript [application object](https://github.com/
 
 ### `slate.screen` ###
 
+Get the currently focused [screen](https://github.com/jigish/slate/wiki/Screen-Object).
+
+**Alias:** `S.screen`
+
+```
+var screenObject = slate.screen();
+```
+
+- `screenObject` - the currently focused [screen](https://github.com/jigish/slate/wiki/Screen-Object).
+
+Here is a description of the JavaScript [screen object](https://github.com/jigish/slate/wiki/Screen-Object).
+
 ### `slate.screenCount` ###
 
 ### `slate.screenForRef` ###
