@@ -1,5 +1,7 @@
 This page documents the JavaScript config feature of Slate. This feature is available in Slate version 1.0.19 and above.
 
+Many thanks to @mgax for the initial push and code.
+
 # Appetizer #
 
 Normally, the way Slate is configured, a truly dynamic operation is impossible.
