@@ -14,6 +14,20 @@ slate.bind(keystroke, function(windowObject) {
 
 - `win` - the currently focused [window object](https://github.com/jigish/slate/wiki/Window-Object).
 
+## The Operation Object ##
+
+Using the method `slate.operation` will return an Operation object. This object can be used as a reference in other operations or APIs. In addition, you can run the operation at any time using the `run` function.
+
+#### Example ####
+
+```
+var hide = slate.operation("hide", { "app" : "all" });
+slate.bind("pad1:ctrl", function() { hide.run(); });
+slate.bind("pad2:ctrl", hide);
+```
+
+Will bind both `pad1+ctrl` and `pad2:ctrl` to the `hide` operation.
+
 ## `move` ##
 
 #### Move/Resize the window any which way ####
@@ -165,16 +179,37 @@ Global configs and:
 
 
 ## `throw` ##
-Throw the window to any screen's origin: `throw screen style`
+
+#### Throw the window to any screen's origin ####
+
+```
+var throw = slate.operation("throw", {
+  "x" : topLeftX,
+  "y" : topLeftY,
+  "width" : width,
+  "height" : height,
+  "screen" : screen
+});
+```
 
 - `screen` - the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. Can be a String reference, screen object, or a function that returns a String reference. Check [this page](https://github.com/jigish/slate/wiki/Screen-Object) for more information about screen objects and screen references.
-        style = (optional) resize|resize:x-expression;y-expression (default will not resize)
+- `topLeftX` - (optional) top left x coordinate of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them. defaults to `"screenOriginX"`.
+- `topLeftY` - (optional) top left y coordinate of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them. defaults to `"screenOriginY"`.
+- `width` - (optional) width of the window's desired position. can be a string expression, a number or a function that returns one of them. defaults to `"windowSizeX"`.
+- `height` - (optional) height of the window's desired position. can be a string expression, a number or a function that returns one of them. defaults to `"windowSizeY"`.
 
-    Example:
+#### Example ####
 
-        bind pad1:alt,ctrl throw 1 resize
+```
+var throw = slate.operation("throw", {
+  "screen" : "1",
+  "width" : "screenSizeX",
+  "height" : "screenSizeY"
+});
+slate.bind("pad1:alt,ctrl", throw);
+```
 
-    Will bind the keystroke alt-ctrl-numpad1 to throw the window to the 2nd screen and resize it to fit that screen
+Will bind the keystroke alt-ctrl-numpad1 to throw the window to the 2nd screen and resize it to fit that screen
 
 ## `corner` ##
 Move/Resize the window into a corner: `corner direction style`
