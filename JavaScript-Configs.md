@@ -344,9 +344,64 @@ Here is a description of the JavaScript [screen object](https://github.com/jigis
 
 ### `slate.screenUnderPoint` ###
 
+Get the screen under the point specified.
+
+**Alias:** `S.screenUnderPoint`
+
+```
+var screenObject = slate.screenUnderPoint({
+  "x" : xCoord,
+  "y" : yCoord
+});
+```
+
+- `xCoord` - the x coordinate to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginX+screenSizeX/2"`.
+- `yCoord` - the y coordinate to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginY+screenSizeY/2"`.
+
+Here is a description of the JavaScript [screen object](https://github.com/jigish/slate/wiki/Screen-Object).
+Here is a description of [Expressions](https://github.com/jigish/slate/wiki/Expressions).
+
 ### `slate.isPointOffScreen` ###
 
+Check whether the given point is off screen or not.
+
+**Alias:** `S.isPointOffScreen`
+
+```
+var result = slate.isPointOffScreen({
+  "x" : xCoord,
+  "y" : yCoord
+});
+```
+
+- `result` - `true` if the point is off screen, `false` otherwise.
+- `xCoord` - the x coordinate to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginX+screenSizeX/2"`.
+- `yCoord` - the y coordinate to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginY+screenSizeY/2"`.
+
+Here is a description of [Expressions](https://github.com/jigish/slate/wiki/Expressions).
+
 ### `slate.isRectOffScreen` ###
+
+Check whether the given rectangle is off screen or not.
+
+**Alias:** `S.isRectOffScreen`
+
+```
+var result = slate.isRectOffScreen({
+  "x" : xCoord,
+  "y" : yCoord,
+  "width" : width,
+  "height" : height,
+});
+```
+
+- `result` - `true` if the rectangle is off screen, `false` otherwise.
+- `xCoord` - the x coordinate of the top-left point of the rectangle to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginX+screenSizeX/2"`.
+- `yCoord` - the y coordinate of the top-left point of the rectangle to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginY+screenSizeY/2"`.
+- `width` - the width of the rectangle to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginX+screenSizeX/2"`.
+- `height` - the height of the rectangle to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginY+screenSizeY/2"`.
+
+Here is a description of [Expressions](https://github.com/jigish/slate/wiki/Expressions).
 
 ### `slate.eachScreen` ###
 
