@@ -13,8 +13,8 @@ var move = slate.operation("move", {
 });
 ```
 
-- `topLeftX` - top left x coordinate of the window's desired position. can be a string expression, a number or a function that returns one of them.
-- `topLeftY` - top left y coordinate of the window's desired position. can be a string expression, a number or a function that returns one of them.
+- `topLeftX` - top left x coordinate of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them.
+- `topLeftY` - top left y coordinate of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them.
 - `width` - width of the window's desired position. can be a string expression, a number or a function that returns one of them.
 - `height` - height of the window's desired position. can be a string expression, a number or a function that returns one of them.
 - `screen` - (optional) the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. Can be a String reference, screen object, or a function that returns a String reference. Check [this page](https://github.com/jigish/slate/wiki/Screen-Object) for more information about screen objects and screen references.
@@ -23,8 +23,8 @@ var move = slate.operation("move", {
 
 ```
 var move = slate.operation("move", {
-  "x" : 0,
-  "y" : 0,
+  "x" : screenOriginX,
+  "y" : screenOriginY,
   "width" : 100,
   "height" : 100,
   "screen" : "1"
@@ -32,7 +32,7 @@ var move = slate.operation("move", {
 slate.bind("pad1:ctrl", move);
 ```
 
-Will bind the keystroke ctrl-numpad1 to moving the window to the screen at index `1` with top-left coordinate `0,0` and size `100,100`
+Will bind the keystroke ctrl-numpad1 to moving the window to the screen at index `1` with top-left coordinate `screenOriginX,screenOriginY` and size `100,100`
 
 **Note:** Remember to offset with `screenOriginX` in your `topLeftX` and `screenOriginY` in your `topLeftY` when using the `screen` option (or when using multiple screens in general) or your move operation will offset from the default origin `(0,0)` which is the origin of screen `0`.
 
