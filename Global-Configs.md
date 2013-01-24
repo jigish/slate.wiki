@@ -1,9 +1,48 @@
-## List of Available Global Configs ##
+## List of Available Configs ##
+
+### Global ###
 
 #### `defaultToCurrentScreen` ####
 - **type:** Boolean
-- **default:** `false`.
+- **default:** `false`
 - `true` causes all bindings to default to the current screen if the screen the reference does not exist. `false` causes only bindings that do not specify a screen to default to the current screen while bindings that reference screens that do not exist simply do nothing.
+
+#### `repeatOnHoldOps` ####
+- **type:** String
+- **default:** `"resize,nudge"`
+- Comma separated list of operations that should repeat when the hotkey is held.
+
+#### `secondsBeforeRepeat` ####
+- **type:** Number
+- **default:** `0.4`
+- The number of seconds before repeating starts (for ops in `repeatOnHoldOps`)
+
+#### `secondsBetweenRepeat` ####
+- **type:** Number
+- **default:** `0.1`
+- The number of seconds between repeats (for ops in `repeatOnHoldOps`)
+
+#### `checkDefaultsOnLoad` ####
+- **type:** Boolean
+- **default:** `false`
+- `true` causes the default directives to be checked/triggered after any configuration load.
+
+#### `orderScreensLeftToRight` ####
+- **type:** Boolean
+- **default:** `true`
+- When this is `true`, monitors will be ordered from left to right by X coordinate (if two X coordiates are the same, then the lowest Y coordinate will be first). When this is `false`, screens will be ordered according to the internal Mac OS X ordering which changes depending on which screen was plugged in first. If this is `false`, you can force ordering of screens by prefixing the screen ID with `ordered:`
+
+#### `keyboardLayout` ####
+- **type:** String
+- **default:** `"qwerty"`
+- The keyboard layout you are using. Must be one of `"dvorak"`, `"colemak"`, `"azerty"` or `"qwerty"`.
+
+#### `modalEscapeKey` ####
+- **type:** String
+- **default:** `` (empty string)
+- This is the keystroke that will end modal mode (in addition to the keystroke that started modal mode itself). For example setting this to `esc` will allow you to press `esc` after entering modal mode to exit modal mode. You may specify an entire keystroke with modifiers here e.g. `esc:ctrl`.
+
+### Operation Specific ###
 
 #### `nudgePercentOf` ####
 - **type:** String
@@ -11,14 +50,9 @@
 - Will use this value for the nudge percent calculation. Possible values are `windowSize` and `screenSize`.
 
 | `resizePercentOf` | String | Default: `screenSize`. Will use this value for the resize percent calculation. Possible values are `windowSize` and `screenSize`. |
-| `repeatOnHoldOps` | String | Default: `resize,nudge`. Comma separated list of operations that should repeat when the hotkey is held. |
-| `secondsBeforeRepeat` | Number | Default: `0.4`. The number of seconds before repeating starts (for ops in `repeatOnHoldOps`) |
-| `secondsBetweenRepeat` | Number | Default: `0.1`. The number of seconds between repeats (for ops in `repeatOnHoldOps`) |
-| `checkDefaultsOnLoad` | Boolean | Default: `false`. `true` causes the default directives to be checked/triggered after any configuration load |
 | `focusCheckWidth` | Integer | Default: `100`. The width (in pixels) of the rectangle used to check directions in the focus directive. Only used for right, left, up, above, down, and below directions. The larger this is, the futher away focus will check for adjacent windows. Consequently, the larger this is, the more irritatingly stupid focus can be. |
 | `focusCheckWidthMax` | Integer | Default: `100`. If set to anything above focusCheckWidth, the focus option will keep expanding the rectangle used to check directions by focusCheckWidth if it does not find a window until it either finds a window or the width of the rectangle is greater than `focusCheckWidthMax` |
 | `focusPreferSameApp` | Boolean | Default: `true`. When this is `true`, the focus operation will *always* choose a window in the same app to focus if it exists in the check width regardless of intersection size. When this is `false`, focus will treat all application windows the same and choose the largest intersection size |
-| `orderScreensLeftToRight` | Boolean | Default: `true`. When this is `true`, monitors will be ordered from left to right by X coordinate (if two X coordiates are the same, then the lowest Y coordinate will be first). When this is `false`, screens will be ordered according to the internal Mac OS X ordering which changes depending on which screen was plugged in first. If this is `false`, you can force ordering of screens by prefixing the screen ID with `ordered:` |
 | `windowHintsBackgroundColor` | Semicolon Separated Array of Floats | Default: `50;53;58;0.9`. The background color for Window Hints as an array in the form `Red;Green;Blue;Alpha` where `Red`, `Green`, and `Blue` are numbers between `0.0` and `255.0` and `Alpha` is a number between `0.0` and `1.0` |
 | `windowHintsWidth` | Expression | Default: `100`. The width of the Window Hints ovelay in pixels. Please see the "Expressions" section above more information on expressions. |
 | `windowHintsHeight` | Expression | Default: `100`. The height of the Window Hints overlay in pixels. Please see the "Expressions" section above more information on expressions. |
@@ -36,6 +70,16 @@
 | `windowHintsSpreadSearchWidth` | Number | Default: `40`. The width in pixels of the search box for hint collisions. Other hints within this box will be spread down.|
 | `windowHintsSpreadSearchHeight` | Number | Default: `40`. The height in pixels of the search box for hint collisions. Other hints within this box will be spread down.|
 | `windowHintsSpreadPadding` | Number | Default: `20`. The pading between hint boxes which have been spread downwards.|
+| `snapshotTitleMatch` | `levenshtein` or `sequential` | Default: `levenshtein`. The algorithm to use when determining if titles match or not for the snapshot operation. If `levenshtein`, the titles with the lowest levenshtein distance will be matched, if sequential, the titles with the maximum common prefix length will be matched. Note that this will change the algorithm for **all** apps. If you would like to change the algorithm for only one app use `snapshotTitleMatch:'APP_NAME'` for example to change the algorithm for only iTerm, use the following directive: `config snapshotTitleMatch:'iTerm' sequential`. |
+| `snapshotMaxStackSize` | Integer | Default: `0`. The size of the stack to keep when creating snapshots using the `stack` option. If <= 0, the size of the stack will be unlimited. |
+| `gridBackgroundColor` | Semicolon Separated Array of Floats | Default: `75;77;81;1.0`. The background color for the `grid` operation as an array in the form `Red;Green;Blue;Alpha` where `Red`, `Green`, and `Blue` are numbers between `0.0` and `255.0` and `Alpha` is a number between `0.0` and `1.0` |
+| `gridRoundedCornerSize` | Number | Default: `5`. The size of the rounded corners of the `grid` operation's background. Set this to `0` if you do not want rounded corners |
+| `gridCellBackgroundColor` | Semicolon Separated Array of Floats | Default: `75;77;81;1.0`. The background color for the `grid` operation's cells as an array in the form `Red;Green;Blue;Alpha` where `Red`, `Green`, and `Blue` are numbers between `0.0` and `255.0` and `Alpha` is a number between `0.0` and `1.0` |
+| `gridCellSelectedColor` | Semicolon Separated Array of Floats | Default: `75;77;81;1.0`. The selected color for the `grid` operation's cells as an array in the form `Red;Green;Blue;Alpha` where `Red`, `Green`, and `Blue` are numbers between `0.0` and `255.0` and `Alpha` is a number between `0.0` and `1.0` |
+| `gridCellRoundedCornerSize` | Number | Default: `5`. The size of the rounded corners of the `grid` operation's cells. Set this to `0` if you do not want rounded corners |
+| `layoutFocusOnActivate` | Boolean | Default: `false`. If true, activating a layout will focus all windows touched by the layout. The order in which they will be focused is the order in which the Applications occur in the slate file. Thus, the last Application configured in the slate file will be the foremost application after the layout is triggered. If set to false, activating a layout will not focus any of the windows touched. Thus the foremost application after the layout is triggered will be the foremost application before the layout was triggered. |
+| `undoMaxStackSize` | Integer | Default: `10`. The size of the stack to keep when creating undo snapshots. If <= 0, the size of the stack will be unlimited. This is effectively the number of times you can use the `undo` binding to undo Slate operations. |
+| `undoOps` | String | Default: `activate-snapshot,chain,grid,layout,move,resize,sequence,shell`. The list of undoable operations. Any operation in this list will take a snapshot before activation to allow undoing it. This may decrease performance. Snapshots will only be taken if an undo operation exists in your config. |
 | `switchIconSize` | Number | Default: `100`. The size of the application icons for the `switch` operation |
 | `switchIconPadding` | Number | Default: `5`. The padding around the application icons for the `switch` operation |
 | `switchBackgroundColor` | Semicolon Separated Array of Floats | Default: `50;53;58;0.3`. The background color for the `switch` operation as an array in the form `Red;Green;Blue;Alpha` where `Red`, `Green`, and `Blue` are numbers between `0.0` and `255.0` and `Alpha` is a number between `0.0` and `1.0` |
@@ -54,15 +98,3 @@
 | `switchFontSize` | Number | Default: `14`. The size of the `switch` operation font |
 | `switchType` | `app` or `window` | Default: `app`. \[UNIMPLEMENTED - coming in 1.1\] If `app`, the `switch` operation will present a list of applications ordered by last focus. If `window` the `switch` operation will present a list of windows ordered by last focus. |
 | `switchSelectedPadding` | Number | Default: `10`. The size of the padding betweeen the edge of the switch window and the edge of the selected app selected background |
-| `keyboardLayout` | `dvorak`, `colemak`, `azerty` or `qwerty` | Default: `qwerty`. The keyboard layout you are using. |
-| `snapshotTitleMatch` | `levenshtein` or `sequential` | Default: `levenshtein`. The algorithm to use when determining if titles match or not for the snapshot operation. If `levenshtein`, the titles with the lowest levenshtein distance will be matched, if sequential, the titles with the maximum common prefix length will be matched. Note that this will change the algorithm for **all** apps. If you would like to change the algorithm for only one app use `snapshotTitleMatch:'APP_NAME'` for example to change the algorithm for only iTerm, use the following directive: `config snapshotTitleMatch:'iTerm' sequential`. |
-| `snapshotMaxStackSize` | Integer | Default: `0`. The size of the stack to keep when creating snapshots using the `stack` option. If <= 0, the size of the stack will be unlimited. |
-| `gridBackgroundColor` | Semicolon Separated Array of Floats | Default: `75;77;81;1.0`. The background color for the `grid` operation as an array in the form `Red;Green;Blue;Alpha` where `Red`, `Green`, and `Blue` are numbers between `0.0` and `255.0` and `Alpha` is a number between `0.0` and `1.0` |
-| `gridRoundedCornerSize` | Number | Default: `5`. The size of the rounded corners of the `grid` operation's background. Set this to `0` if you do not want rounded corners |
-| `gridCellBackgroundColor` | Semicolon Separated Array of Floats | Default: `75;77;81;1.0`. The background color for the `grid` operation's cells as an array in the form `Red;Green;Blue;Alpha` where `Red`, `Green`, and `Blue` are numbers between `0.0` and `255.0` and `Alpha` is a number between `0.0` and `1.0` |
-| `gridCellSelectedColor` | Semicolon Separated Array of Floats | Default: `75;77;81;1.0`. The selected color for the `grid` operation's cells as an array in the form `Red;Green;Blue;Alpha` where `Red`, `Green`, and `Blue` are numbers between `0.0` and `255.0` and `Alpha` is a number between `0.0` and `1.0` |
-| `gridCellRoundedCornerSize` | Number | Default: `5`. The size of the rounded corners of the `grid` operation's cells. Set this to `0` if you do not want rounded corners |
-| `layoutFocusOnActivate` | Boolean | Default: `false`. If true, activating a layout will focus all windows touched by the layout. The order in which they will be focused is the order in which the Applications occur in the slate file. Thus, the last Application configured in the slate file will be the foremost application after the layout is triggered. If set to false, activating a layout will not focus any of the windows touched. Thus the foremost application after the layout is triggered will be the foremost application before the layout was triggered. |
-| `undoMaxStackSize` | Integer | Default: `10`. The size of the stack to keep when creating undo snapshots. If <= 0, the size of the stack will be unlimited. This is effectively the number of times you can use the `undo` binding to undo Slate operations. |
-| `undoOps` | String | Default: `activate-snapshot,chain,grid,layout,move,resize,sequence,shell`. The list of undoable operations. Any operation in this list will take a snapshot before activation to allow undoing it. This may decrease performance. Snapshots will only be taken if an undo operation exists in your config. |
-| `modalEscapeKey` | String | Default: `` (empty string). This is the keystroke that will end modal mode (in addition to the keystroke that started modal mode itself). For example setting this to `esc` will allow you to press `esc` after entering modal mode to exit modal mode. You may specify an entire keystroke with modifiers here e.g. `esc:ctrl`. |
