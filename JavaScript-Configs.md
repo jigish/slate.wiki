@@ -287,6 +287,20 @@ Here is a description of the JavaScript [application object](https://github.com/
 
 ### `slate.eachApp` ###
 
+Cycle through each [app](https://github.com/jigish/slate/wiki/Application-Object).
+
+**Alias:** `S.eachApp`
+
+```
+slate.eachApp(function(appObject) {
+  // do something with the appObject. this function will run once per running application.
+});
+```
+
+- `appObject` - the current [app](https://github.com/jigish/slate/wiki/Application-Object) in the loop.
+
+Here is a description of the JavaScript [application object](https://github.com/jigish/slate/wiki/Application-Object).
+
 ### `slate.screen` ###
 
 ### `slate.screenCount` ###
