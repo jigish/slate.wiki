@@ -28,7 +28,7 @@ slate.bind("pad1:ctrl", function() { hide.run(); });
 slate.bind("pad2:ctrl", hide);
 ```
 
-Will bind both `pad1+ctrl` and `pad2:ctrl` to the `hide` operation.
+Will bind both `pad1+ctrl` and `pad2+ctrl` to the `hide` operation.
 
 # List of Operations #
 
