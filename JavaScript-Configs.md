@@ -76,7 +76,7 @@ The `slate` object is aliased to `S`. For example, instead of calling `slate.log
 
 ### `slate.config` ###
 
-**Alias:** `slate.cfg`, `S.config` or `S.cfg`
+**Alias:** `S.config` or `S.cfg`
 
 ```
 slate.config(name, value);
@@ -89,7 +89,7 @@ Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global
 
 ### `slate.configAll` ###
 
-**Alias:** `slate.cfga` or `S.cfga`
+**Alias:** `S.configAll` or `S.cfga`
 
 ```
 slate.configAll({
@@ -105,7 +105,7 @@ Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global
 
 ### `slate.operation` ###
 
-**Alias:** `slate.op` or `S.op`
+**Alias:** `S.operation` or `S.op`
 
 ```
 var object = slate.operation(name, params);
@@ -119,7 +119,7 @@ Here is  [list of possible operations](https://github.com/jigish/slate/wiki/Oper
 
 ### `slate.operationFromString` ###
 
-**Alias:** `slate.opstr` or `S.opstr`
+**Alias:** `S.operationFromString` or `S.opstr`
 
 ```
 var object = slate.operationFromString(operationString);
@@ -132,7 +132,7 @@ Here is the [original-style config reference](https://github.com/jigish/slate/bl
 
 ### `slate.bind` ###
 
-**Alias:** `slate.bnd` or `S.bnd`
+**Alias:** `S.bind` or `S.bnd`
 
 ```
 slate.bind(keystroke, action, repeat)
