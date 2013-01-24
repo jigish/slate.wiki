@@ -147,7 +147,7 @@ Bind a [keystroke](https://github.com/jigish/slate/wiki/Keystrokes) to an action
 **Alias:** `S.bind` or `S.bnd`
 
 ```
-slate.bind(keystroke, action, repeat)
+slate.bind(keystroke, action, repeat);
 ```
 - `keystroke` - the keystroke used to activate this binding. must be a String. more information about how to set keystrokes can be found [here](https://github.com/jigish/slate/wiki/Keystrokes). e.g. `"1:ctrl"`.
 - `action` - the action to perform when this binding is activated. must be an Operation object or a JavaScript function.
