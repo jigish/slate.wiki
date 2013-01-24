@@ -72,7 +72,7 @@ The `slate` object is aliased to `S`. For example, instead of calling `slate.log
 
 ## `slate` Object Config APIs ##
 
-#### `slate.config` ####
+### `slate.config` ###
 
 **Alias:** `slate.cfg` or `S.cfg`
 
@@ -85,7 +85,7 @@ slate.config(name, value);
 
 Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global-Configs).
 
-#### `slate.configAll` ####
+### `slate.configAll` ###
 
 **Alias:** `slate.cfga` or `S.cfga`
 
@@ -101,44 +101,44 @@ slate.configAll({
 
 Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global-Configs).
 
-#### `slate.operation` ####
+### `slate.operation` ###
 
-#### `slate.operationFromString` ####
+### `slate.operationFromString` ###
 
-#### `slate.bind` ####
+### `slate.bind` ###
 
-#### `slate.bindAll` ####
+### `slate.bindAll` ###
 
-#### `slate.layout` ####
+### `slate.layout` ###
 
-#### `slate.default` ####
+### `slate.default` ###
 
-#### `slate.source` ####
+### `slate.source` ###
 
 ## `slate` Object Info APIs ##
 
-#### `slate.shell` ####
+### `slate.shell` ###
 
-#### `slate.window` ####
+### `slate.window` ###
 
-#### `slate.windowUnderPoint` ####
+### `slate.windowUnderPoint` ###
 
-#### `slate.app` ####
+### `slate.app` ###
 
-#### `slate.eachApp` ####
+### `slate.eachApp` ###
 
-#### `slate.screen` ####
+### `slate.screen` ###
 
-#### `slate.screenCount` ####
+### `slate.screenCount` ###
 
-#### `slate.screenForRef` ####
+### `slate.screenForRef` ###
 
-#### `slate.screenUnderPoint` ####
+### `slate.screenUnderPoint` ###
 
-#### `slate.isPointOffScreen` ####
+### `slate.isPointOffScreen` ###
 
-#### `slate.isRectOffScreen` ####
+### `slate.isRectOffScreen` ###
 
-#### `slate.eachScreen` ####
+### `slate.eachScreen` ###
 
-#### `slate.log` ####
+### `slate.log` ###
