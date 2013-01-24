@@ -109,9 +109,12 @@ Will bind the keystroke alt-ctrl-uparrow to push the window so that it is aligne
 Global configs only. No Operation specific configs available.
 
 
+***
+***
 
-**UNDER CONSTRUCTION BELOW THIS LINE**
+# UNDER CONSTRUCTION BELOW THIS LINE #
 
+***
 ***
 
 
