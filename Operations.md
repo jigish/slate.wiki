@@ -1,7 +1,8 @@
 This page lists all Slate operations.
 
 ## `move` ##
-Move/Resize the window any which way: 
+
+#### Move/Resize the window any which way ####
 
 ```
 var move = slate.operation("move", {
@@ -19,7 +20,7 @@ var move = slate.operation("move", {
 - `height` - height of the window's desired position. can be a string expression, a number or a function that returns one of them.
 - `screen` - (optional) the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. Can be a String reference, screen object, or a function that returns a String reference. Check [this page](https://github.com/jigish/slate/wiki/Screen-Object) for more information about screen objects and screen references.
 
-**Example:**
+#### Example ####
 
 ```
 var move = slate.operation("move", {
@@ -41,7 +42,8 @@ Will bind the keystroke ctrl+numpad1 to moving the window to the screen at index
 Global configs only. No Operation specific configs available.
 
 ## `resize` ##
-Resize the window:
+
+#### Resize the window ####
 
 ```
 var resize = slate.operation("resize", {
@@ -55,7 +57,7 @@ var resize = slate.operation("resize", {
 - `height` - amount to resize height either as a percent or a hard value (e.g. `"+10%"` or `"-100"`). can be a String or a function that returns a String.
 - `anchor` - (optional) which corner to anchor on. can be a String with one of `"top-left"`, `"top-right"`, `"bottom-left"`, `"bottom-right"` or a function that returns on of them. (default is `"top-left"`)
 
-**Example:**
+#### Example ####
 
 ```
 var resize = slate.operation("resize", {
