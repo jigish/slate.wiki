@@ -1,3 +1,5 @@
+This page documents the JavaScript config feature of Slate.
+
 # Appetizer #
 
 Normally, the way Slate is configured, a truly dynamic operation is impossible.
