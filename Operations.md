@@ -55,7 +55,7 @@ var resize = slate.operation("resize", {
 
 - `width` - amount to resize width either as a percent or a hard value (e.g. `"+10%"` or `"-100"`). can be a String or a function that returns a String.
 - `height` - amount to resize height either as a percent or a hard value (e.g. `"+10%"` or `"-100"`). can be a String or a function that returns a String.
-- `anchor` - (optional) which corner to anchor on. can be a String with one of `"top-left"`, `"top-right"`, `"bottom-left"`, `"bottom-right"` or a function that returns on of them. (default is `"top-left"`)
+- `anchor` - (optional) which corner to anchor on. can be a String with one of `"top-left"`, `"top-right"`, `"bottom-left"`, `"bottom-right"` or a function that returns on of them. default is `"top-left"`.
 
 #### Example ####
 
@@ -76,22 +76,39 @@ Will bind the keystroke ctrl+rightarrow to increase the width the current window
 Global configs and:
 - `resizePercentOf`
 
-#### push ####
-Push the window to the edge of the screen: `push direction style`
+## `push` ##
 
-        direction = top|up|bottom|down|left|right
-        style = (optional) none|center|bar|bar-resize:expression (default is none)
-        screen = (optional) the reference to the screen of the window's desired position.
-                 If this is not specified, it will default to the screen the window is currently on.
-                 See the table at the beginning of the Operation section for more information.
+#### Push the window to the edge of the screen ####
 
-    Example:
+```
+var push = slate.operation("push", {
+  "direction" : direction,
+  "style" : style,
+  "screen" : screen
+});
+```
 
-        bind up:alt,ctrl push up
+- `direction` - The direction to push the window. can be a String with one of `"top"`, `"up"`, `"bottom"`, `"down"`, `"left"`, `"right"` or a function that returns one of them.
+- `style` - (optional) How to push the window. can be a String with one of `"none"`, `"center"`, `"bar"`, `"bar-resize:expression"` or a function that returns one of them. default is `"none"`.
+- `screen` - (optional) the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. See the table at the beginning of the Operation section for more information.
 
-    Will bind the keystroke alt-ctrl-uparrow to push the window so that it is aligned with the top of the screen
+#### Example ####
 
-#### nudge ####
+```
+var push = slate.operation("push", {
+  "direction" : "up",
+  "style" : "bar-resize:screenSizeY/2"
+});
+slate.bind("up:alt,ctrl", push);
+```
+
+Will bind the keystroke alt-ctrl-uparrow to push the window so that it is aligned with the top of the screen and is resized to form a bar with the height `screenSizeY/2`
+
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
+
+## nudge ##
 Nudge the window in any direction: `nudge x y`
 
         x = amount to nudge x either as a percent or a hard value (+10% or -100)
