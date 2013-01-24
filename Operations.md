@@ -1,5 +1,19 @@
 This page lists all Slate operations.
 
+## Free Form ##
+
+#### Run a JavaScript Function ####
+
+This is not technically an operation, but you can bind a JavaScrip function to a keystroke. The function will have one parameter: the currently focused [window object](https://github.com/jigish/slate/wiki/Window-Object).
+
+```
+slate.bind(keystroke, function(windowObject) {
+  // do something with windowObject
+});
+```
+
+- `win` - the currently focused [window object](https://github.com/jigish/slate/wiki/Window-Object).
+
 ## `move` ##
 
 #### Move/Resize the window any which way ####
