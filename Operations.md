@@ -48,8 +48,8 @@ var move = slate.operation("move", {
 
 - `topLeftX` - top left x coordinate of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them.
 - `topLeftY` - top left y coordinate of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them.
-- `width` - width of the window's desired position. can be a string expression, a number or a function that returns one of them.
-- `height` - height of the window's desired position. can be a string expression, a number or a function that returns one of them.
+- `width` - width of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them.
+- `height` - height of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them.
 - `screen` - (optional) the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. Can be a String reference, screen object, or a function that returns a String reference. Check [this page](https://github.com/jigish/slate/wiki/Screen-Object) for more information about screen objects and screen references.
 
 #### Example ####
@@ -185,11 +185,11 @@ var throw = slate.operation("throw", {
 });
 ```
 
-- `screen` - the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. Can be a String reference, screen object, or a function that returns a String reference. Check [this page](https://github.com/jigish/slate/wiki/Screen-Object) for more information about screen objects and screen references.
+- `screen` - the reference to the screen of the window's desired position. Can be a String reference, screen object, or a function that returns a String reference. Check [this page](https://github.com/jigish/slate/wiki/Screen-Object) for more information about screen objects and screen references.
 - `topLeftX` - (optional) top left x coordinate of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them. defaults to `"screenOriginX"`.
 - `topLeftY` - (optional) top left y coordinate of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them. defaults to `"screenOriginY"`.
-- `width` - (optional) width of the window's desired position. can be a string expression, a number or a function that returns one of them. defaults to `"windowSizeX"`.
-- `height` - (optional) height of the window's desired position. can be a string expression, a number or a function that returns one of them. defaults to `"windowSizeY"`.
+- `width` - (optional) width of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them. defaults to `"windowSizeX"`.
+- `height` - (optional) height of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them. defaults to `"windowSizeY"`.
 
 #### Example ####
 
@@ -208,6 +208,41 @@ Will bind the keystroke alt-ctrl-numpad1 to throw the window to the 2nd screen a
 
 Global configs only. No Operation specific configs available.
 
+## `corner` ##
+
+#### Move/Resize the window into a corner ####
+
+```
+var corner = slate.operation("corner" {
+  "direction" : direction,
+  "width" : width,
+  "height" : height,
+  "screen" : screen
+});
+```
+
+- `direction` - the direction of the corner to move the window to. can be a String with one of `"top-left"`, `"top-right"`, `"bottom-left"`, `"bottom-right"`.
+- `width` - (optional) width of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them. defaults to `"windowSizeX"`.
+- `height` - (optional) height of the window's desired position. can be a String [Expression](https://github.com/jigish/slate/wiki/Expressions), a Number or a function that returns one of them. defaults to `"windowSizeY"`.
+- `screen` - (optional) the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. Can be a String reference, screen object, or a function that returns a String reference. Check [this page](https://github.com/jigish/slate/wiki/Screen-Object) for more information about screen objects and screen references.
+
+#### Example ####
+
+```
+var corner = slate.operation("corner", {
+  "direction" : "top-left",
+  "width" : "screenSizeX/2",
+  "height" : "screenSizeY/2"
+});
+slate.bind("1:ctrl", corner);
+```
+
+Will bind the keystroke ctrl-1 to move the window to the top-left corner and resize it to 1/4 of the screen.
+
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
+
 ***
 ***
 
@@ -218,20 +253,6 @@ Global configs only. No Operation specific configs available.
 
 
 
-
-
-## `corner` ##
-Move/Resize the window into a corner: `corner direction style`
-
-        direction = top-left|top-right|bottom-left|bottom-right
-        style = (optional) resize:x-expression;y-expression (default will not resize)
-- `screen` - (optional) the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. Can be a String reference, screen object, or a function that returns a String reference. Check [this page](https://github.com/jigish/slate/wiki/Screen-Object) for more information about screen objects and screen references.
-
-    Example:
-
-        bind 1:ctrl corner top-left resize:screenSizeX/2;screenSizeY/2
-
-    Will bind the keystroke ctrl-1 to move the window to the top-left corner and resize it to 1/4 of the screen
 
 ## `shell` ##
 Execute a shell command: `shell options 'command'`
