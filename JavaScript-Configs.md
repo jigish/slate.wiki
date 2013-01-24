@@ -56,7 +56,7 @@ Definitely verbose, but they can do **much** more than normal configs. Yum.
 
 # Main Course #
 
-**Disclaimer:** I have only done basic smoke screen testing on this so far. It is definitely possible that some things don't work as expected. If that is the case please create an issue and I'll take a look.
+**Disclaimer:** I have only done basic smoke screen testing on this so far. It is definitely possible that some things don't work as expected. If that is the case please [create an issue](https://github.com/jigish/slate/issues/new) and I'll take a look.
 
 To use JavaScript configs, create the file `.slate.js` in your home directory. You can use `.slate.js` alongside your `.slate` file if you like and Slate will load both (`.slate` first, then `.slate.js`). All JavaScript configs should go into the `.slate.js` file.
 
