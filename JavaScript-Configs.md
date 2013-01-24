@@ -325,9 +325,22 @@ Get the total number of screens.
 var count = slate.screenCount();
 ```
 
-- `count` - the total number of screens.
+- `count` - the total number of screens. will be an integer.
 
 ### `slate.screenForRef` ###
+
+Get the [screen object](https://github.com/jigish/slate/wiki/Screen-Object) for the reference.
+
+**Alias:** `S.screenForRef`
+
+```
+var screenObject = slate.screenForRef(reference);
+```
+
+- `screenObject` - the [screen object](https://github.com/jigish/slate/wiki/Screen-Object) for the reference.
+- `reference` - the screen reference. must be a string containing either the id or the resolution. e.g. `"0"` or `"1920x1080"`.
+
+Here is a description of the JavaScript [screen object](https://github.com/jigish/slate/wiki/Screen-Object).
 
 ### `slate.screenUnderPoint` ###
 
