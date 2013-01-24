@@ -273,6 +273,18 @@ Here is a description of [Expressions](https://github.com/jigish/slate/wiki/Expr
 
 ### `slate.app` ###
 
+Get the currently focused [app](https://github.com/jigish/slate/wiki/Application-Object).
+
+**Alias:** `S.app`
+
+```
+var appObject = slate.app();
+```
+
+- `appObject` - the currently focused [app](https://github.com/jigish/slate/wiki/Application-Object).
+
+Here is a description of the JavaScript [application object](https://github.com/jigish/slate/wiki/Application-Object).
+
 ### `slate.eachApp` ###
 
 ### `slate.screen` ###
