@@ -80,12 +80,26 @@ The `slate` object is aliased to `S`. For example, instead of calling `slate.log
 slate.config(name, value);
 ```
 
-- `name` is the name of the Slate config
+- `name` is the name of the Slate config. Must be a String.
 - `value` is the value of the Slate config. Depending on the config it can be a String, Number, Boolean, Array, or even a Function that returns one of them.
 
-[List of Configs]()
+Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global-Configs).
 
 #### `slate.configAll` ####
+
+**Alias:** `slate.cfga` or `S.cfga`
+
+```
+slate.configAll({
+  name1 : value1,
+  name2 : value2,
+  ...
+});
+```
+
+- names and values are the same as `slate.config`.
+
+Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global-Configs).
 
 #### `slate.operation` ####
 
