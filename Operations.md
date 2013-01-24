@@ -1,6 +1,6 @@
 This page lists all Slate operations.
 
-### `move` ###
+## `move` ##
 Move/Resize the window any which way: 
 
 ```
