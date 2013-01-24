@@ -93,13 +93,13 @@ Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global
 
 ```
 slate.configAll({
-  name1 : value1,
-  name2 : value2,
+  name : value,
+  name : value,
   ...
 });
 ```
 
-- names and values are the same as `slate.config`.
+- `name` and `value` are the same as `slate.config`.
 
 Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global-Configs).
 
@@ -149,8 +149,8 @@ Here is an [explanation of how keystrokes work](https://github.com/jigish/slate/
 
 ```
 slate.bindAll({
-  keystroke1 : action, // this will cause repeat to be undefined
-  keystroke2 : [action, repeat], // or you can just specify repeat like this
+  keystroke : action, // this will cause repeat to be undefined
+  keystroke : [action, repeat], // or you can just specify repeat like this
   ...
 });
 ```
