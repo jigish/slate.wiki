@@ -161,6 +161,19 @@ Here is an [explanation of how keystrokes work](https://github.com/jigish/slate/
 
 ### `slate.layout` ###
 
+**Alias:** `S.layout` or `S.lay`
+
+```
+slate.layout({
+  app : params,
+  app : params,
+  ...
+});
+```
+
+- `app` - the name of the app. must be a string. e.g. `"iTerm"`.
+- `params` - the layout parameters. for more information on layout parameters, check [this](https://github.com/jigish/slate/wiki/Layouts) out.
+
 ### `slate.default` ###
 
 ### `slate.source` ###
