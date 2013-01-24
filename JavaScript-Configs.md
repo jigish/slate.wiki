@@ -174,7 +174,18 @@ slate.layout({
 - `app` - the name of the app. must be a string. e.g. `"iTerm"`.
 - `params` - the layout parameters. for more information on layout parameters, check [this](https://github.com/jigish/slate/wiki/Layouts) out.
 
+Here is an [in depth explanation of layouts](https://github.com/jigish/slate/wiki/Layouts).
+
 ### `slate.default` ###
+
+**Alias:** `S.default` or `S.def`
+
+```
+slate.default(screenConfig, action);
+```
+
+- `screenConfig` - the configuration of screens that will default to `action`. can be an integer (number of screens e.g. `3`) or an Array of Strings (list of resolutions e.g. `["1920x1080","1680x1050","2560x1440"]`).
+- `action` - the action to perform when the `screenConfig` is seen. must be a layout name, snapshot name, Operation object or JavaScript function.
 
 ### `slate.source` ###
 
