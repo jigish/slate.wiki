@@ -1,6 +1,6 @@
 This page lists all Slate operations.
 
-##
+## ##
 
 # Basics #
 
