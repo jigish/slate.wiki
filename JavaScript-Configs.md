@@ -112,8 +112,8 @@ var object = slate.operation(name, params);
 ```
 
 - `object` - the created operation. can be used to reference this operation in other APIs.
-- `name` - the operation name. e.g. "move". This must be a String.
-- `params` - the operation's parameters. This must be a Hash. More information on the parameters that operations take can be found [here](https://github.com/jigish/slate/wiki/Operations).
+- `name` - the operation name. must be a String. e.g. `"move"`.
+- `params` - the operation's parameters. must be a Hash. more information on the parameters that operations take can be found [here](https://github.com/jigish/slate/wiki/Operations).
 
 Here is  [list of possible operations](https://github.com/jigish/slate/wiki/Operations).
 
@@ -126,7 +126,7 @@ var object = slate.operationFromString(operationString);
 ```
 
 - `object` - the created operation. can be used to reference this operation in other APIs.
-- `operationString` - the [original-style Slate config](https://github.com/jigish/slate/blob/master/README.md#operation) for the operation. e.g. `push right`.
+- `operationString` - the [original-style Slate config](https://github.com/jigish/slate/blob/master/README.md#operation) for the operation. must be a String. e.g. `"push right"`.
 
 Here is the [original-style config reference](https://github.com/jigish/slate/blob/master/README.md#operation).
 
@@ -137,8 +137,9 @@ Here is the [original-style config reference](https://github.com/jigish/slate/bl
 ```
 slate.bind(keystroke, action, repeat)
 ```
-
-- `repeat` - whether to repeat this binding if the keystroke is held. if `undefined`, the config `repeatOnHoldOps` will be used to determine if this operation should be repeated. Must be `undefined` or a Boolean.
+- `keystroke` - the keystroke used to activate this binding. must be a String. more information about how to set keystrokes can be found [here](https://github.com/jigish/slate/wiki/Keystrokes). e.g. `"1:ctrl"`.
+- `action` - the action to perform when this binding is activated. must be an Operation object or a JavaScript function.
+- `repeat` - whether to repeat this binding if the `keystroke` is held. if `undefined`, the config `repeatOnHoldOps` will be used to determine if this operation should be repeated. must be `undefined` or a Boolean.
 
 ### `slate.bindAll` ###
 
