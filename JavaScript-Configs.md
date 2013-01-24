@@ -108,13 +108,12 @@ Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global
 **Alias:** `slate.op` or `S.op`
 
 ```
-var object = slate.operation(name, params, repeat);
+var object = slate.operation(name, params);
 ```
 
 - `object` - the created operation. can be used to reference this operation in other APIs.
 - `name` - the operation name. e.g. "move". This must be a String.
 - `params` - the operation's parameters. This must be a Hash. More information on the parameters that operations take can be found [here](https://github.com/jigish/slate/wiki/Operations).
-- `repeat` - whether to repeat this operation when a binding for this operation is held. if `undefined`, the config `repeatOnHoldOps` will be used to determine if this operation should be repeated. Must be `undefined` or a Boolean.
 
 Here is  [list of possible operations](https://github.com/jigish/slate/wiki/Operations).
 
@@ -132,6 +131,14 @@ var object = slate.operationFromString(operationString);
 Here is the [original-style config reference](https://github.com/jigish/slate/blob/master/README.md#operation).
 
 ### `slate.bind` ###
+
+**Alias:** `slate.bnd` or `S.bnd`
+
+```
+slate.bind(keystroke, action, repeat)
+```
+
+- `repeat` - whether to repeat this operation when a binding for this operation is held. if `undefined`, the config `repeatOnHoldOps` will be used to determine if this operation should be repeated. Must be `undefined` or a Boolean.
 
 ### `slate.bindAll` ###
 
