@@ -4,6 +4,7 @@
 - **type:** Boolean
 - **default:** `false`.
 - `true` causes all bindings to default to the current screen if the screen the reference does not exist. `false` causes only bindings that do not specify a screen to default to the current screen while bindings that reference screens that do not exist simply do nothing.
+
 #### `nudgePercentOf` ####
 - **type:** String
 - **default:** `screenSize`.
