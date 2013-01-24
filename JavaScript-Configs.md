@@ -2,7 +2,13 @@
 
 Normally, the way Slate is configured, a truly dynamic operation is impossible.
 
-For example, lets say I wanted the keystroke `ctrl+1` to push the window to the right if the application of the current window is iTerm, push the window to the left if the application is Google Chrome, and push the window to the top if the application is anything else. Also, lets say I wanted it such that if the window's title is "OMG I WANT TO BE FULLSCREEN" we'll fullscreen the window regardless of the application. And again, I want the keystroke `ctrl+1` to handle all of this. In the typical Slate config, this is impossible.
+For example, lets say I'm a nutjob and I wanted the keystroke `ctrl+1` to:
+- push the window to the right if the application of the current window is iTerm
+- push the window to the left if the application is Google Chrome
+- push the window to the top if the application is anything else
+- if the window's title is "OMG I WANT TO BE FULLSCREEN" then fullscreen the window regardless of the application.
+
+And again, I want the keystroke `ctrl+1` to handle all of this. In the typical Slate config, this is impossible.
 
 Enter JavaScript Configs:
 
