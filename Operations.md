@@ -1,5 +1,7 @@
 This page lists all Slate operations.
 
+# Basics #
+
 ## Free Form ##
 
 #### Run a JavaScript Function ####
@@ -27,6 +29,8 @@ slate.bind("pad2:ctrl", hide);
 ```
 
 Will bind both `pad1+ctrl` and `pad2:ctrl` to the `hide` operation.
+
+# List of Operations #
 
 ## `move` ##
 
