@@ -85,3 +85,29 @@ The `slate` object is aliased to `S`. For example, instead of calling `slate.log
 #### `slate.source` ####
 
 ### `slate` Object Info APIs ###
+
+#### `slate.shell` ####
+
+#### `slate.window` ####
+
+#### `slate.windowUnderPoint` ####
+
+#### `slate.app` ####
+
+#### `slate.eachApp` ####
+
+#### `slate.screen` ####
+
+#### `slate.screenCount` ####
+
+#### `slate.screenForRef` ####
+
+#### `slate.screenUnderPoint` ####
+
+#### `slate.isPointOffScreen` ####
+
+#### `slate.isRectOffScreen` ####
+
+#### `slate.eachScreen` ####
+
+#### `slate.log` ####
