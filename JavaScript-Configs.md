@@ -61,3 +61,5 @@ Definitely verbose, but they can do **much** more than normal configs. Yum.
 To use JavaScript configs, create the file `.slate.js` in your home directory. You can use `.slate.js` alongside your `.slate` file if you like and Slate will load both (`.slate` first, then `.slate.js`). All JavaScript configs should go into the `.slate.js` file.
 
 In the `.slate.js` file you will have access to the following global objects:
+- `slate` - the API to access Slate
+- `_` - [Underscore.js](http://underscorejs.org/)
