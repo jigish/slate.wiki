@@ -1,5 +1,7 @@
 This page lists all Slate operations.
 
+---
+
 # Basics #
 
 ## Free Form ##
