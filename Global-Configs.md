@@ -1,6 +1,4 @@
-## List of Available Configs ##
-
-### Global ###
+## List of Global Configs ##
 
 #### `defaultToCurrentScreen` ####
 - **type:** Boolean
@@ -42,7 +40,7 @@
 - **default:** `` (empty string)
 - This is the keystroke that will end modal mode (in addition to the keystroke that started modal mode itself). For example setting this to `esc` will allow you to press `esc` after entering modal mode to exit modal mode. You may specify an entire keystroke with modifiers here e.g. `esc:ctrl`.
 
-### Operation Specific ###
+## List of Operation Specific Configs ##
 
 #### `nudgePercentOf` ####
 - **type:** String
