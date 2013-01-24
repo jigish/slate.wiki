@@ -90,7 +90,7 @@ var push = slate.operation("push", {
 
 - `direction` - The direction to push the window. can be a String with one of `"top"`, `"up"`, `"bottom"`, `"down"`, `"left"`, `"right"` or a function that returns one of them.
 - `style` - (optional) How to push the window. can be a String with one of `"none"`, `"center"`, `"bar"`, `"bar-resize:expression"` or a function that returns one of them. default is `"none"`.
-- `screen` - (optional) the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. See the table at the beginning of the Operation section for more information.
+- `screen` - (optional) the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. Can be a String reference, screen object, or a function that returns a String reference. Check [this page](https://github.com/jigish/slate/wiki/Screen-Object) for more information about screen objects and screen references.
 
 #### Example ####
 
@@ -108,7 +108,15 @@ Will bind the keystroke alt-ctrl-uparrow to push the window so that it is aligne
 
 Global configs only. No Operation specific configs available.
 
-## nudge ##
+
+
+**UNDER CONSTRUCTION BELOW THIS LINE**
+
+***
+
+
+
+## `nudge` ##
 Nudge the window in any direction: `nudge x y`
 
         x = amount to nudge x either as a percent or a hard value (+10% or -100)
@@ -120,10 +128,10 @@ Nudge the window in any direction: `nudge x y`
 
     Will bind the keystroke ctrl-shift-leftarrow to nudge the window `100` pixels to the left
 
-#### throw ####
+## `throw` ##
 Throw the window to any screen's origin: `throw screen style`
 
-        screen = the screen you want to throw the window to (0 indexed)
+- `screen` - the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. Can be a String reference, screen object, or a function that returns a String reference. Check [this page](https://github.com/jigish/slate/wiki/Screen-Object) for more information about screen objects and screen references.
         style = (optional) resize|resize:x-expression;y-expression (default will not resize)
 
     Example:
@@ -132,14 +140,12 @@ Throw the window to any screen's origin: `throw screen style`
 
     Will bind the keystroke alt-ctrl-numpad1 to throw the window to the 2nd screen and resize it to fit that screen
 
-#### corner ####
+## `corner` ##
 Move/Resize the window into a corner: `corner direction style`
 
         direction = top-left|top-right|bottom-left|bottom-right
         style = (optional) resize:x-expression;y-expression (default will not resize)
-        screen = (optional) the reference to the screen of the window's desired position.
-                 If this is not specified, it will default to the screen the window is currently on.
-                 See the table at the beginning of the Operation section for more information.
+- `screen` - (optional) the reference to the screen of the window's desired position. If this is not specified, it will default to the screen the window is currently on. Can be a String reference, screen object, or a function that returns a String reference. Check [this page](https://github.com/jigish/slate/wiki/Screen-Object) for more information about screen objects and screen references.
 
     Example:
 
@@ -147,7 +153,7 @@ Move/Resize the window into a corner: `corner direction style`
 
     Will bind the keystroke ctrl-1 to move the window to the top-left corner and resize it to 1/4 of the screen
 
-#### shell ####
+## `shell` ##
 Execute a shell command: `shell options 'command'`
 
         command = (required) the command to run. note that it is a quoted string.
@@ -163,7 +169,7 @@ Execute a shell command: `shell options 'command'`
 
     Will bind the keystroke ctrl-1 to run the command `/opt/local/bin/mvim` with the current working directory of `~/code`. Slate will also block until the command is done. Note that you may **not** use the tilda home directory shortcut within the command itself, it is only allowed within the path.
 
-#### hide ####
+## `hide` ##
 Hide one or more applications: `hide applications`
 
         applications = a comma separated list of application names. Individual application names must be
@@ -181,7 +187,7 @@ Hide one or more applications: `hide applications`
 
     Will bind the keystroke ctrl-1 to hide iTerm and Google Chrome.
 
-#### show ####
+## `show` ##
 Show one or more applications: `show applications`
 
         applications = a comma separated list of application names. Individual application names must be
@@ -196,7 +202,7 @@ Show one or more applications: `show applications`
 
     Will bind the keystroke ctrl-1 to show (unhide) iTerm and Google Chrome.
 
-#### toggle ####
+## `toggle` ##
 Toggle one or more applications: `toggle applications`
 
         applications = a comma separated list of application names. Individual application names must be
@@ -217,7 +223,7 @@ Toggle one or more applications: `toggle applications`
 
     **Note:** If you specify current in this toggle operation it will not toggle properly because after the current application is hidden, it is no longer the current application anymore.
 
-#### chain ####
+## `chain` ##
 Chain multiple operations to one binding: `chain opAndParams1 | opAndParams2 ...`
 
         opAndParamsX = any operation string (except sequence, hint and grid)
@@ -228,7 +234,7 @@ Chain multiple operations to one binding: `chain opAndParams1 | opAndParams2 ...
 
     Will bind the keystroke ctrl-1 to push up on the first press, then push right on the second press, then push down on the third press, the push left on the fourth press and rotate back to pushing up on the fifth press (etc).
 
-#### sequence ####
+## `sequence` ##
 Activate a sequence of operations in one binding: `sequence opAndParams1 separator opAndParams 2 ...`
 
         opAndParamsX = any of the above operation strings (except chain and grid. hint must be last if present)
@@ -243,7 +249,7 @@ Activate a sequence of operations in one binding: `sequence opAndParams1 separat
     Will bind the keystroke ctrl-1 to first focus the window to the right, then push the previously focused window to the left, then push the newly focused window to the right. Obviously Hint will ignore `>` and `|` and just display because it doesn't care which window was focused.
 
 
-#### layout ####
+## `layout` ##
 Activate a layout: `layout name`
 
         name = the name of the layout to activate (set using the layout directive)
@@ -254,7 +260,7 @@ Activate a layout: `layout name`
 
     Will bind the keystroke ctrl-l to activate the layout called `myLayout`. Note that the layout **must** be created before you bind it.
 
-#### focus ####
+## `focus` ##
 Focus a window in a direction or from an application: `focus direction|app`
 
         direction = right|left|up|above|down|below|behind
@@ -270,7 +276,7 @@ Focus a window in a direction or from an application: `focus direction|app`
 
     Will bind the keystroke ctrl-1 to focus the main window of the application iTerm. The main window is the last focused window of that application.
 
-#### snapshot ####
+## `snapshot` ##
 Create a snapshot of your current window locations: `snapshot name options`
 
         name = the name of the snapshot to create (used in delete-snapshot and activate-snapshot)
@@ -286,7 +292,7 @@ Create a snapshot of your current window locations: `snapshot name options`
 
     **Note:** There is a menu option to take a snapshot of the current screen configuration.
 
-#### delete-snapshot ####
+## `delete-snapshot` ##
 Delete a snapshot: `delete-snapshot name options`
 
         name = the name of the snapshot to delete
@@ -300,7 +306,7 @@ Delete a snapshot: `delete-snapshot name options`
 
     Will bind the keystroke ctrl-1 to delete the snapshot called `theName` if it exists. This will delete all instances of theName meaning if you have pushed multiple snapshots on the stack, it will completely clear them all.
 
-#### activate-snapshot ####
+## `activate-snapshot` ##
 Activate a snapshot: `activate-snapshot name options`
 
         name = the name of the snapshot to delete
@@ -316,7 +322,7 @@ Activate a snapshot: `activate-snapshot name options`
 
     **Note:** There is a menu option to activate the snapshot that you may have created using the menu option.
 
-#### hint ####
+## `hint` ##
 Show Window Hints (similar to Link Hints in Vimium except for Windows): `hint characters`
 
         characters = (optional) a simple string of characters to be used for the hints. each hint consists of one
@@ -334,7 +340,7 @@ Show Window Hints (similar to Link Hints in Vimium except for Windows): `hint ch
 
     **Note:** There are *tons* of config options to tweak this.
 
-#### grid ####
+## `grid` ##
 Show a Grid to one-off resize and move windows: `grid options`
 
         options is a whitespace separated list of:
@@ -351,7 +357,7 @@ Show a Grid to one-off resize and move windows: `grid options`
 
     **Note:** There are a bunch of config options to tweak how this looks.
 
-#### relaunch ####
+## `relaunch` ##
 Relaunch Slate: `relaunch`
 
     Example:
@@ -360,7 +366,7 @@ Relaunch Slate: `relaunch`
 
     Will bind the keystroke ctrl-1 to relaunch Slate. This will also reload the `.slate` file from scratch.
 
-#### undo ####
+## `undo` ##
 Undo an Operation: `undo`
 
     Example
@@ -369,7 +375,7 @@ Undo an Operation: `undo`
 
     Will bind the keystroke ctrl-1 to undo the last binding that was triggered. By default you can undo up to the last 10 commands. This can be changed using the `undoMaxStackSize` config. Also, you can only undo movement-based operations. Focus-related operations will not undo.
 
-#### switch ####
+## `switch` ##
 \[Beta\] A Better Application Switcher: `switch`
 
     If you bind any binding to cmd-tab or cmd-shift-tab, Slate will completely disable the default Mac OS X Application switcher!
