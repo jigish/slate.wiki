@@ -236,7 +236,7 @@ var output = slate.shell(commandAndArgs, waitForExit, path);
 - `output` - the output of the command (on `stdout`). will be nil if `waitForExit` is `false` or `undefined`.
 - `commandAndArgs` - the command and args to run. your `.bashrc` or `.bash_profile` will not be sourced before running the command so all binaries need to be referenced by their full path. must be a string. e.g. `"/usr/echo hello"`.
 - `waitForExit` - if `true`, Slate will wait for the command to exit and return the output from `stdout`. must be `undefined` or a Boolean.
-- `path` - the working directory to use. must be a string. e.g. `"~/"`.
+- `path` - the working directory to use. must be `undefined` or a string. e.g. `"~/"`.
 
 ### `slate.window` ###
 
