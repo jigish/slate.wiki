@@ -141,7 +141,23 @@ slate.bind(keystroke, action, repeat)
 - `action` - the action to perform when this binding is activated. must be an Operation object or a JavaScript function.
 - `repeat` - whether to repeat this binding if the `keystroke` is held. if `undefined`, the config `repeatOnHoldOps` will be used to determine if this operation should be repeated. must be `undefined` or a Boolean.
 
+Here is an [explanation of how keystrokes work](https://github.com/jigish/slate/wiki/Keystrokes).
+
 ### `slate.bindAll` ###
+
+**Alias:** `S.bindAll` or `S.bnda`
+
+```
+slate.bindAll({
+  keystroke1 : action, // this will cause repeat to be undefined
+  keystroke2 : [action, repeat], // or you can just specify repeat like this
+  ...
+});
+```
+
+- `keystroke`, `action` and `repeat` are the same as in `slate.bind`.
+
+Here is an [explanation of how keystrokes work](https://github.com/jigish/slate/wiki/Keystrokes).
 
 ### `slate.layout` ###
 
