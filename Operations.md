@@ -1,6 +1,6 @@
 This page lists all Slate operations.
 
-#### move ####
+### `move` ###
 Move/Resize the window any which way: `move topLeftX;topLeftY sizeX;sizeY screen`
 
         topLeftX = top left x coordinate of the window's desired position (can be an expression)
