@@ -4,7 +4,7 @@ This page lists all Slate operations.
 
 #### Run a JavaScript Function ####
 
-This is not technically an operation, but you can bind a JavaScrip function to a keystroke. The function will have one parameter: the currently focused [window object](https://github.com/jigish/slate/wiki/Window-Object).
+This is not technically an operation, but you can bind a JavaScript function to a keystroke. The function will have one parameter: the currently focused [window object](https://github.com/jigish/slate/wiki/Window-Object).
 
 ```
 slate.bind(keystroke, function(windowObject) {
