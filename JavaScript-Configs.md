@@ -391,15 +391,15 @@ var result = slate.isRectOffScreen({
   "x" : xCoord,
   "y" : yCoord,
   "width" : width,
-  "height" : height,
+  "height" : height
 });
 ```
 
 - `result` - `true` if the rectangle is off screen, `false` otherwise.
 - `xCoord` - the x coordinate of the top-left point of the rectangle to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginX+screenSizeX/2"`.
 - `yCoord` - the y coordinate of the top-left point of the rectangle to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginY+screenSizeY/2"`.
-- `width` - the width of the rectangle to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginX+screenSizeX/2"`.
-- `height` - the height of the rectangle to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginY+screenSizeY/2"`.
+- `width` - the width of the rectangle to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenSizeX/2"`.
+- `height` - the height of the rectangle to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenSizeY/2"`.
 
 Here is a description of [Expressions](https://github.com/jigish/slate/wiki/Expressions).
 
