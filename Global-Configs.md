@@ -1,6 +1,6 @@
-## List of Global Configs ##
-
 The following descriptions are for the JavaScript configs. If you are using the original style configs, all configs that can be arrays should use the String version (semicolon separated string). Also, when using the original style config, double-quotes should not be used for strings.
+
+## List of Global Configs ##
 
 #### `defaultToCurrentScreen` ####
 - **type:** Boolean
