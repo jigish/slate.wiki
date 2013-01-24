@@ -108,6 +108,36 @@ Will bind the keystroke alt-ctrl-uparrow to push the window so that it is aligne
 
 Global configs only. No Operation specific configs available.
 
+## `nudge` ##
+
+#### Nudge the window in any direction ####
+
+```
+var nudge = slate.operation("nudge", {
+  "x" : x,
+  "y" : y
+});
+```
+
+- `x` - amount to nudge x either as a percent or a hard value (e.g. `"+10%"` or `"-100"`). can be a String or a function that returns a String.
+- `y` - amount to nudge y either as a percent or a hard value (e.g. `"+10%"` or `"-100"`). can be a String or a function that returns a String.
+
+#### Example ####
+
+```
+var nudge = slate.operation("nudge", {
+  "x" : "-100",
+  "y" : "+0"
+});
+slate.bind("left:ctrl,shift", nudge);
+```
+
+Will bind the keystroke ctrl-shift-leftarrow to nudge the window `100` pixels to the left
+
+#### Available Configs ####
+
+Global configs and:
+- `nudgePercentOf`
 
 ***
 ***
@@ -119,17 +149,6 @@ Global configs only. No Operation specific configs available.
 
 
 
-## `nudge` ##
-Nudge the window in any direction: `nudge x y`
-
-        x = amount to nudge x either as a percent or a hard value (+10% or -100)
-        y = amount to nudge y either as a percent or a hard value (+10% or -100)
-
-    Example:
-
-        bind left:ctrl,shift nudge -100 +0
-
-    Will bind the keystroke ctrl-shift-leftarrow to nudge the window `100` pixels to the left
 
 ## `throw` ##
 Throw the window to any screen's origin: `throw screen style`
