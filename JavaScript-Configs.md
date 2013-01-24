@@ -405,4 +405,28 @@ Here is a description of [Expressions](https://github.com/jigish/slate/wiki/Expr
 
 ### `slate.eachScreen` ###
 
+Cycle through each [screen](https://github.com/jigish/slate/wiki/Screen-Object).
+
+**Alias:** `S.eachScreen`
+
+```
+slate.eachScreen(function(screenObject) {
+  // do something with the screenObject. this function will run once per screen.
+});
+```
+
+- `screenObject` - the current [screen](https://github.com/jigish/slate/wiki/Screen-Object) in the loop.
+
+Here is a description of the JavaScript [screen object](https://github.com/jigish/slate/wiki/Screen-Object).
+
 ### `slate.log` ###
+
+Log a message to the debug console. Useful when running the Debug version of Slate.
+
+**Alias:** `S.log`
+
+```
+slate.log(message);
+```
+
+- `message` - the message to log. must be a String.
