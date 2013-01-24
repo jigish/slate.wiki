@@ -72,11 +72,28 @@ The `slate` object is aliased to `S`. For example, instead of calling `slate.log
 
 ## `slate` Object Config APIs ##
 
-#### `slate.config` and `slate.configAll` ####
+#### `slate.config` ####
 
-#### `slate.operation` and `slate.operationFromString` ####
+**Alias:** `slate.cfg` or `S.cfg`
 
-#### `slate.bind` and `slate.bindAll` ####
+```
+slate.config(name, value);
+```
+
+- `name` is the name of the Slate config
+- `value` is the value of the Slate config. Depending on the config it can be a String, Number, Boolean, Array, or even a Function that returns one of them.
+
+[List of Configs]()
+
+#### `slate.configAll` ####
+
+#### `slate.operation` ####
+
+#### `slate.operationFromString` ####
+
+#### `slate.bind` ####
+
+#### `slate.bindAll` ####
 
 #### `slate.layout` ####
 
