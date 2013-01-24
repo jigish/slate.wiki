@@ -63,3 +63,25 @@ To use JavaScript configs, create the file `.slate.js` in your home directory. Y
 In the `.slate.js` file you will have access to the following global objects:
 - `slate` - the API to access Slate
 - `_` - [Underscore.js](http://underscorejs.org/)
+
+## The `slate` Object ##
+
+The `slate` object serves two purposes: configuring Slate and accessing information about the your environment and windows.
+
+The `slate` object is aliased to `S`. For example, instead of calling `slate.log("hi");` you can simply call `S.log("hi");`. Most of the config APIs are aliased as well. See their sections below for their aliases.
+
+### `slate` Object Config APIs ###
+
+#### `slate.config` and `slate.configAll` ####
+
+#### `slate.operation` and `slate.operationFromString` ####
+
+#### `slate.bind` and `slate.bindAll` ####
+
+#### `slate.layout` ####
+
+#### `slate.default` ####
+
+#### `slate.source` ####
+
+### `slate` Object Info APIs ###
