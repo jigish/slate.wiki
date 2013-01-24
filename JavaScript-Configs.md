@@ -317,6 +317,16 @@ Here is a description of the JavaScript [screen object](https://github.com/jigis
 
 ### `slate.screenCount` ###
 
+Get the total number of screens.
+
+**Alias:** `S.screenCount`
+
+```
+var count = slate.screenCount();
+```
+
+- `count` - the total number of screens.
+
 ### `slate.screenForRef` ###
 
 ### `slate.screenUnderPoint` ###
