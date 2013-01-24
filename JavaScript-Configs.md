@@ -76,6 +76,8 @@ The `slate` object is aliased to `S`. For example, instead of calling `slate.log
 
 ### `slate.config` ###
 
+Set a Slate [global config](https://github.com/jigish/slate/wiki/Global-Configs).
+
 **Alias:** `S.config` or `S.cfg`
 
 ```
@@ -88,6 +90,8 @@ slate.config(name, value);
 Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global-Configs).
 
 ### `slate.configAll` ###
+
+Batch set Slate [global configs](https://github.com/jigish/slate/wiki/Global-Configs).
 
 **Alias:** `S.configAll` or `S.cfga`
 
@@ -105,6 +109,8 @@ Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global
 
 ### `slate.operation` ###
 
+Create a Slate [operation](https://github.com/jigish/slate/wiki/Operations).
+
 **Alias:** `S.operation` or `S.op`
 
 ```
@@ -119,6 +125,8 @@ Here is  [list of possible operations](https://github.com/jigish/slate/wiki/Oper
 
 ### `slate.operationFromString` ###
 
+Create a Slate operation using the [original Slate config style](https://github.com/jigish/slate/blob/master/README.md#operation).
+
 **Alias:** `S.operationFromString` or `S.opstr`
 
 ```
@@ -132,6 +140,8 @@ Here is the [original-style config reference](https://github.com/jigish/slate/bl
 
 ### `slate.bind` ###
 
+Bind a [keystroke](https://github.com/jigish/slate/wiki/Keystrokes) to an action.
+
 **Alias:** `S.bind` or `S.bnd`
 
 ```
@@ -144,6 +154,8 @@ slate.bind(keystroke, action, repeat)
 Here is an [explanation of how keystrokes work](https://github.com/jigish/slate/wiki/Keystrokes).
 
 ### `slate.bindAll` ###
+
+Batch bind [keystrokes](https://github.com/jigish/slate/wiki/Keystrokes) to actions.
 
 **Alias:** `S.bindAll` or `S.bnda`
 
@@ -161,22 +173,27 @@ Here is an [explanation of how keystrokes work](https://github.com/jigish/slate/
 
 ### `slate.layout` ###
 
+Create a Slate [layout](https://github.com/jigish/slate/wiki/Layouts).
+
 **Alias:** `S.layout` or `S.lay`
 
 ```
-slate.layout({
+var name = slate.layout(name, {
   app : params,
   app : params,
   ...
 });
 ```
 
+- `name` - the name of the layout. must be a string. used as a reference in other `slate` APIs.
 - `app` - the name of the app. must be a string. e.g. `"iTerm"`.
 - `params` - the layout parameters. for more information on layout parameters, check [this](https://github.com/jigish/slate/wiki/Layouts) out.
 
 Here is an [in depth explanation of layouts](https://github.com/jigish/slate/wiki/Layouts).
 
 ### `slate.default` ###
+
+Set a [default action](https://github.com/jigish/slate/wiki/Defaults) to be performed when a particular screen configuration is seen.
 
 **Alias:** `S.default` or `S.def`
 
@@ -186,6 +203,8 @@ slate.default(screenConfig, action);
 
 - `screenConfig` - the configuration of screens that will default to `action`. can be an integer (number of screens e.g. `3`) or an Array of Strings (list of resolutions e.g. `["1920x1080","1680x1050","2560x1440"]`).
 - `action` - the action to perform when the `screenConfig` is seen. must be a layout name, snapshot name, Operation object or JavaScript function.
+
+Here is an [in depth explanation of defaults](https://github.com/jigish/slate/wiki/Defaults).
 
 ### `slate.source` ###
 
