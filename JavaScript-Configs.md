@@ -64,13 +64,13 @@ In the `.slate.js` file you will have access to the following global objects:
 - `slate` - the API to access Slate
 - `_` - [Underscore.js](http://underscorejs.org/)
 
-## The `slate` Object ##
+## The `slate` JavaScript Object ##
 
 The `slate` object serves two purposes: configuring Slate and accessing information about the your environment and windows.
 
 The `slate` object is aliased to `S`. For example, instead of calling `slate.log("hi");` you can simply call `S.log("hi");`. Most of the config APIs are aliased as well. See their sections below for their aliases.
 
-## `slate` Object Config APIs ##
+## `slate` Config APIs ##
 
 ### `slate.config` ###
 
@@ -128,7 +128,7 @@ Here is  [list of possible operations](https://github.com/jigish/slate/wiki/Oper
 
 ### `slate.source` ###
 
-## `slate` Object Info APIs ##
+## `slate` Info APIs ##
 
 ### `slate.shell` ###
 
