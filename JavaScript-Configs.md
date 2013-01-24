@@ -70,7 +70,7 @@ The `slate` object serves two purposes: configuring Slate and accessing informat
 
 The `slate` object is aliased to `S`. For example, instead of calling `slate.log("hi");` you can simply call `S.log("hi");`. Most of the config APIs are aliased as well. See their sections below for their aliases.
 
-### `slate` Object Config APIs ###
+## `slate` Object Config APIs ##
 
 #### `slate.config` and `slate.configAll` ####
 
@@ -84,7 +84,7 @@ The `slate` object is aliased to `S`. For example, instead of calling `slate.log
 
 #### `slate.source` ####
 
-### `slate` Object Info APIs ###
+## `slate` Object Info APIs ##
 
 #### `slate.shell` ####
 
