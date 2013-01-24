@@ -240,7 +240,36 @@ var output = slate.shell(commandAndArgs, waitForExit, path);
 
 ### `slate.window` ###
 
+Get the currently focused [window](https://github.com/jigish/slate/wiki/Window-Object).
+
+**Alias:** `S.window`
+
+```
+var windowObject = slate.window();
+```
+
+- `windowObject` - the currently focused [window](https://github.com/jigish/slate/wiki/Window-Object).
+
+Here is a description of the JavaScript [window object](https://github.com/jigish/slate/wiki/Window-Object).
+
 ### `slate.windowUnderPoint` ###
+
+Get the window under the point specified.
+
+**Alias:** `S.windowUnderPoint`
+
+```
+var windowObject = slate.windowUnderPoint({
+  "x" : xCoord,
+  "y" : yCoord
+});
+```
+
+- `xCoord` - the x coordinate to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginX+screenSizeX/2"`.
+- `yCoord` - the y coordinate to check. can be an Integer or an [Expression](https://github.com/jigish/slate/wiki/Expressions). e.g. `1337` or `"screenOriginY+screenSizeY/2"`.
+
+Here is a description of the JavaScript [window object](https://github.com/jigish/slate/wiki/Window-Object).
+Here is a description of [Expressions](https://github.com/jigish/slate/wiki/Expressions).
 
 ### `slate.app` ###
 
