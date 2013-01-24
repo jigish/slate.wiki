@@ -118,6 +118,17 @@ Here is  [list of possible operations](https://github.com/jigish/slate/wiki/Oper
 
 ### `slate.operationFromString` ###
 
+**Alias:** `slate.opstr` or `S.opstr`
+
+```
+var object = slate.operationFromString(operationString);
+```
+
+- `object` - the created operation. can be used to reference this operation in other APIs.
+- `operationString` - the [original-style Slate config](https://github.com/jigish/slate/blob/master/README.md#operation) for the operation. e.g. `push right`.
+
+Here is the (original-style config reference)[https://github.com/jigish/slate/blob/master/README.md#operation].
+
 ### `slate.bind` ###
 
 ### `slate.bindAll` ###
