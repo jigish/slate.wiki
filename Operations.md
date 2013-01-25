@@ -328,6 +328,58 @@ Will bind the keystroke ctrl-1 to hide iTerm and Google Chrome.
 
 Global configs only. No Operation specific configs available.
 
+## <a name="show"/>`show` ##
+
+#### Show one or more applications ####
+
+```
+var show = slate.operation("show", {
+  "app" : applications
+});
+```
+
+- `applications` - the list of applications to show. can be a String with a single application name, an Array with multiple application name Strings or a Function that returns one of them. You may also specify `"current"`, `"all"`, or `"all-but:'APP_NAME'"` for the application name. `"current"` will apply to the currently focused application, `"all"` will apply to all open applications and `"all-but:'APP_NAME'"` will apply to all open applications except `APP_NAME`.
+
+#### Example ####
+
+```
+var show = slate.operation("show", {
+  "app" : ["iTerm", "Google Chrome"]
+});
+slate.bind("1:ctrl", show);
+```
+
+Will bind the keystroke ctrl-1 to show (unhide) iTerm and Google Chrome.
+
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
+
+## <a name="toggle"/>`toggle` ##
+
+#### Toggle one or more applications ####
+
+```
+var toggle = slate.operation("toggle", {
+  "app" : applications
+});
+```
+
+- `applications` - the list of applications to show. can be a String with a single application name, an Array with multiple application name Strings or a Function that returns one of them. You may also specify `"current"`, `"all"`, or `"all-but:'APP_NAME'"` for the application name. `"current"` will apply to the currently focused application, `"all"` will apply to all open applications and `"all-but:'APP_NAME'"` will apply to all open applications except `APP_NAME`. Note that when trying to toggle `"all"` it will may not work as intended because OS X will not allow every visible app to be hidden. If at any point during the toggling all apps become hidden, OS X will auto-show one of the apps that were hidden.
+
+#### Example ####
+
+```
+var toggle = slate.operation("toggle", {
+  "app" : ["iTerm", "Google Chrome"]
+});
+slate.bind("1:ctrl", toggle);
+```
+
+Will bind the keystroke ctrl-1 to toggle iTerm and Google Chrome. Toggle meaning if the individual application is currently hidden it will be shown and if it is currently shown it will be hidden.
+
+**Note:** If you specify current in this toggle operation it will not toggle properly because after the current application is hidden, it is no longer the current application anymore.
+
 ***
 ***
 
@@ -343,41 +395,7 @@ Global configs only. No Operation specific configs available.
 
 
 
-## <a name="show"/>`show` ##
-Show one or more applications: `show applications`
 
-        applications = a comma separated list of application names. Individual application names must be
-                       surrounded by quotes. You can also specify `current`, `all`, or `all-but:` for the
-                       Application name (no quotes). `current` will apply to the currently focused
-                       application, `all` will apply to all open applications and `all-but:'APP_NAME'` will
-                       apply to all open applications except `APP_NAME`.
-
-    Example:
-
-        bind 1:ctrl show 'iTerm','Google Chrome'
-
-    Will bind the keystroke ctrl-1 to show (unhide) iTerm and Google Chrome.
-
-## <a name="toggle"/>`toggle` ##
-Toggle one or more applications: `toggle applications`
-
-        applications = a comma separated list of application names. Individual application names must be
-                       surrounded by quotes. You can also specify `current`, `all`, or `all-but:` for the
-                       Application name (no quotes). `current` will apply to the currently focused
-                       application, `all` will apply to all open applications and `all-but:'APP_NAME'` will
-                       apply to all open applications except `APP_NAME`. Note that when trying to toggle `all`
-                       it will may not work as intended because OS X will not allow every visible app to be
-                       hidden. If at any point during the toggling all apps become hidden, OS X will auto-show
-                       one of the apps that were hidden.
-
-    Example:
-
-        bind 1:ctrl toggle 'iTerm','Google Chrome'
-
-    Will bind the keystroke ctrl-1 to toggle iTerm and Google Chrome. Toggle meaning if the individual
-    application is currently hidden it will be shown and if it is currently shown it will be hidden.
-
-    **Note:** If you specify current in this toggle operation it will not toggle properly because after the current application is hidden, it is no longer the current application anymore.
 
 ## <a name="chain"/>`chain` ##
 Chain multiple operations to one binding: `chain opAndParams1 | opAndParams2 ...`
