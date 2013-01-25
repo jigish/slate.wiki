@@ -34,11 +34,11 @@ Normal keystrokes are Strings in the following form:
 
 #### Examples ####
 
-`1:ctrl` - represents pressing `1` and the modifier Control simultaneously
+`"1:ctrl"` - represents pressing `1` and the modifier Control simultaneously
 
-`pad1:ctrl,shift` - represents pressing the `1` key on the number pad and the modifiers Control and Shift all simultaneously
+`"pad1:ctrl,shift"` - represents pressing the `1` key on the number pad and the modifiers Control and Shift all simultaneously
 
-`f10:alt,cmd,fn` - represents pressing the `f10` key and the modifiers Option/Alt, Command and Function all simultaneously
+`"f10:alt,cmd,fn"` - represents pressing the `f10` key and the modifiers Option/Alt, Command and Function all simultaneously
 
 ### <a name="modal-keystrokes"/>Modal Keystrokes ###
 
