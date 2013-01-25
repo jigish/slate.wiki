@@ -1,8 +1,8 @@
 This page lists all Slate operations.
 
-- [The Operation Object](#the-operation-object)
-- [Free Form](#free-form)
-- [`move`](#move)
+- [The Operation Object](https://github.com/jigish/slate/wiki/Operations#the-operation-object)
+- [Free Form](https://github.com/jigish/slate/wiki/Operations#free-form)
+- [`move`](https://github.com/jigish/slate/wiki/Operations#move)
 
 # Basics #
 
