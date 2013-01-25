@@ -1,20 +1,8 @@
 This page lists all Slate operations.
 
+- 
+
 # Basics #
-
-## Free Form ##
-
-#### Run a JavaScript Function ####
-
-This is not technically an operation, but you can bind a JavaScript function to a keystroke. The function will have one parameter: the currently focused [window object](https://github.com/jigish/slate/wiki/Window-Object).
-
-```
-slate.bind(keystroke, function(windowObject) {
-  // do something with windowObject
-});
-```
-
-- `win` - the currently focused [window object](https://github.com/jigish/slate/wiki/Window-Object).
 
 ## The Operation Object ##
 
@@ -31,6 +19,24 @@ slate.bind("pad2:ctrl", hide);
 Will bind both `pad1+ctrl` and `pad2+ctrl` to the `hide` operation.
 
 # List of Operations #
+
+## Free Form ##
+
+#### Run a JavaScript Function ####
+
+This is not technically an operation, but you can bind a JavaScript function to a keystroke. The function will have one parameter: the currently focused [window object](https://github.com/jigish/slate/wiki/Window-Object).
+
+```
+slate.bind(keystroke, function(windowObject) {
+  // do something with windowObject
+});
+```
+
+- `win` - the currently focused [window object](https://github.com/jigish/slate/wiki/Window-Object).
+
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
 
 ## `move` ##
 
