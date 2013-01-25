@@ -380,6 +380,10 @@ Will bind the keystroke ctrl-1 to toggle iTerm and Google Chrome. Toggle meaning
 
 **Note:** If you specify current in this toggle operation it will not toggle properly because after the current application is hidden, it is no longer the current application anymore.
 
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
+
 ***
 ***
 
