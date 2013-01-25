@@ -12,10 +12,10 @@ This page describes Slate operations.
 - [`hide`](#wiki-hide)
 - [`show`](#wiki-show)
 - [`toggle`](#wiki-toggle)
+- [`focus`](#wiki-focus)
 - [`chain`](#wiki-chain)
 - [`sequence`](#wiki-sequence)
 - [`layout`](#wiki-layout)
-- [`focus`](#wiki-focus)
 - [`snapshot`](#wiki-snapshot)
 - [`delete-snapshot`](#wiki-delete-snapshot)
 - [`activate-snapshot`](#wiki-activate-snapshot)
@@ -131,7 +131,7 @@ Will bind the keystroke ctrl+rightarrow to increase the width the current window
 #### Available Configs ####
 
 Global configs and:
-- `resizePercentOf`
+- [`resizePercentOf`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-resizePercentOf)
 
 ## <a name="push"/>`push` ##
 
@@ -194,7 +194,7 @@ Will bind the keystroke ctrl-shift-leftarrow to nudge the window `100` pixels to
 #### Available Configs ####
 
 Global configs and:
-- `nudgePercentOf`
+- [`nudgePercentOf`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-nudgePercentOf)
 
 ## <a name="throw"/>`throw` ##
 
@@ -384,6 +384,48 @@ Will bind the keystroke ctrl-1 to toggle iTerm and Google Chrome. Toggle meaning
 
 Global configs only. No Operation specific configs available.
 
+## <a name="focus"/>`focus` ##
+
+#### Focus a window in a direction or from an application ####
+
+```javascript
+var focus = slate.operation("focus", {
+  // only one of these is required. if both are specified it will use app.
+  "direction" : direction,
+  "app" : app
+});
+```
+
+- `direction` - the direction to focus. can be a String with one of `"right"`, `"left"`, `"up"`, `"above"`, `"down"`, `"below"`, `"behind"` or a function that returns one of them.
+- `app` - an app name. can be a String or a function that returns a String.
+
+#### Examples ####
+
+```javascript
+var focus = slate.operation("focus", {
+  "direction" : "above"
+});
+slate.bind("1:ctrl", focus);
+```
+
+Will bind the keystroke ctrl-1 to focus the window Slate finds to be above the currently focused window (from any application). Minimized and hidden windows are ignored. Also, `"up"` and `"above"` are the same. `"down"` and `"below"` are also the same.
+
+```javascript
+var focus = slate.operation("focus", {
+  "app" : "iTerm"
+});
+slate.bind("1:ctrl", focus);
+```
+
+Will bind the keystroke ctrl-1 to focus the main window of the application iTerm. The main window is the last focused window of that application.
+
+#### Available Configs ####
+
+Global configs and:
+- [`focusCheckWidth`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-focusCheckWidth)
+- [`focusCheckWidthMax`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-focusCheckWidthMax)
+- [`focusPreferSameApp`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-focusPreferSameApp)
+
 ## <a name="chain"/>`chain` ##
 
 ### Chain multiple operations to one binding ###
@@ -394,7 +436,7 @@ var chain = slate.operation("chain", {
 });
 ```
 
-- operations - an Array containing a list of Operations (except hint, grid, and switch) or functions
+- `operations` - an Array containing a list of Operations (except hint, grid, and switch) or functions
 
 #### Example ####
 
@@ -420,6 +462,39 @@ Will bind the keystroke ctrl-1 to push up on the first press, then push right on
 
 Global configs only. No Operation specific configs available.
 
+## <a name="sequence"/>`sequence` ##
+
+#### Activate a sequence of operations in one binding ####
+
+```javascript
+var sequence = slate.operation("sequence", {
+  "operations" : operations
+});
+```
+
+- `operations` - an Array of Arrays containing a list of Operations (except hint, grid, and switch) or functions. The operations within each subarray will be performed on the window focused at the time of the execution of the first operation within that subarray.
+
+#### Example ####
+
+```javascript
+var focusRight = slate.operation("focus", { "direction" : "right" });
+var pushRight = slate.operation("push", { "direction" : "right" });
+var pushLeft = slate.operation("push", { "direction" : "left" });
+var sequence = slate.operation("sequence", {
+  "operations" : [
+    [ function(windowObject) { windowObject.doOperation(focusRight); }, pushLeft ],
+    [ pushRight ]
+  ]
+});
+slate.bind("1:ctrl", sequence);
+```
+
+Will bind the keystroke ctrl-1 to first focus the window to the right, then push the previously focused window to the left, then push the newly focused window to the right.
+
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
+
 ***
 ***
 
@@ -439,20 +514,6 @@ Global configs only. No Operation specific configs available.
 
 
 
-## <a name="sequence"/>`sequence` ##
-Activate a sequence of operations in one binding: `sequence opAndParams1 separator opAndParams 2 ...`
-
-        opAndParamsX = any of the above operation strings (except chain and grid. hint must be last if present)
-        separator = | or >. | will cause the next operation to be performed on the window focused at the time of
-                    execution of that operation, > will cause the next operation to be performed on the window
-                    focused at the start of the > chain.
-
-    Example:
-
-        bind 1:ctrl sequence focus right > push left | push right
-
-    Will bind the keystroke ctrl-1 to first focus the window to the right, then push the previously focused window to the left, then push the newly focused window to the right. Obviously Hint will ignore `>` and `|` and just display because it doesn't care which window was focused.
-
 
 ## <a name="layout"/>`layout` ##
 Activate a layout: `layout name`
@@ -465,21 +526,7 @@ Activate a layout: `layout name`
 
     Will bind the keystroke ctrl-l to activate the layout called `myLayout`. Note that the layout **must** be created before you bind it.
 
-## <a name="focus"/>`focus` ##
-Focus a window in a direction or from an application: `focus direction|app`
 
-        direction = right|left|up|above|down|below|behind
-        app = an app name surrounded by quotes
-
-    Example:
-
-        bind 1:ctrl focus above
-
-    Will bind the keystroke ctrl-1 to focus the window Slate finds to be above the currently focused window (from any application). Minimized and hidden windows are ignored. A couple global configuration options set using the `config` directive exist to tweak this. Also, up and above are the same. Down and below are also the same.
-
-        bind 1:ctrl focus 'iTerm'
-
-    Will bind the keystroke ctrl-1 to focus the main window of the application iTerm. The main window is the last focused window of that application.
 
 ## <a name="snapshot"/>`snapshot` ##
 Create a snapshot of your current window locations: `snapshot name options`
