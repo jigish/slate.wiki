@@ -31,7 +31,7 @@ Using the method `slate.operation` will return an Operation object. This object 
 
 #### Example ####
 
-```
+```javascript
 var hide = slate.operation("hide", { "app" : "all" });
 slate.bind("pad1:ctrl", function() { hide.run(); });
 slate.bind("pad2:ctrl", hide);
