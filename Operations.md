@@ -679,7 +679,7 @@ var grid = slate.operation("grid", {
 - `grids` - a hash with the key as a [screen reference](https://github.com/jigish/slate/wiki/Screen-Object) (String reference only, no objects) and the value as a hash that looks like `{ "width" : widthOfGrid, "height" : heightOfGrid }` where `widthOfGrid` and `heightOfGrid` are the width and the height of the grid (number of cells, not absolute size).
 - `padding` - (optional) the padding between cells. defaults to `2`. can be an `undefined`, an Integer, or a function that returns an Integer.
 
-Example:
+#### Example ####
 
 ```javascript
 var grid = slate.operation("grid", {
