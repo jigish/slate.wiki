@@ -5,11 +5,7 @@ Layouts are used to describe a set of operations that run together that you can 
 ### Layouts are created using the [`slate.layout`](https://github.com/jigish/slate/wiki/JavaScript-Configs#wiki-slate-layout) function ###
 
 ```javascript
-var name = slate.layout(name, {
-  app : params,
-  app : params,
-  ...
-});
+var name = slate.layout(name, description);
 ```
 
 ### Layouts are used in the [`slate.default`](https://github.com/jigish/slate/wiki/JavaScript-Configs#wiki-slate-default) function ###
@@ -30,13 +26,13 @@ This will create an operation that activates the layout with the name `layoutNam
 
 ## Description
 
-When creating layouts using the [`slate.layout`](https://github.com/jigish/slate/wiki/JavaScript-Configs#wiki-slate-layout) function, two parameters are needed: the `name` of the layout and a hash containing the description of the layout.
+When creating layouts using the [`slate.layout`](https://github.com/jigish/slate/wiki/JavaScript-Configs#wiki-slate-layout) function, two parameters are needed: the `name` of the layout and a hash containing the `description` of the layout.
 
-### Layout Name ###
+### `name` ###
 
 The layout name should be a String and cannot be `undefined`. e.g. `"myLayout"`
 
-### Layout Description ###
+### `description` ###
 
 The layout description should be a hash (cannot be `undefined`) in the following form:
 
