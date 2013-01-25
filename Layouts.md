@@ -87,18 +87,52 @@ A hash that contains a description of what to do with the Application.
 
 ** UNDER CONSTRUCTION **
 
+This example is huge, but it uses all of the possible options so you can see how they are used.
 
-```
+```javascript
+// order screens left to right so they are easier to reference
+slate.config("orderScreensLeftToRight", true);
+
+// Set up screen reference variables to avoid typos :)
+var leftScreenRef = "0";
+var middleScreenRef = "1";
+var rightScreenRef = "2";
+
+// Create the various operations used in the layout
 var hideSpotify = slate.operation("hide", { "app" : "Spotify" });
 var focusITerm = slate.operation("focus", { "app" : "iTerm" });
-slate.layout("myLayout", {
+
+// Create the layout itself
+var threeMonitorsLayout = slate.layout("threeMonitors", {
   "_before_" : { "operations" : hideSpotify },
   "_after_" : {"operations" : focusITerm },
   "Adium" : {
+    "operations" : [rightChatBar, leftBottomLeft],
     "ignore-fail" : true,
-    "title-order" : []
+    "title-order" : ["Contacts"],
+    "repeat-last" : true
   },
   "MacVim" : {
+    "operations" : [middleTopLeft, middleTopRight],
+    "title-order-regex" : ["^\.slate(\.js)?.+$"]
+    "repeat" : true
+  },
+  "iTerm" : {
+    "operations" : [middleBottomLeft, middleBottomMiddle, middleBottomRight],
+    "sort-title" : true,
+    "repeat" : true
+  },
+  "Google Chrome" : {
+    "operations" : [function(windowObject) {
+      // I want all Google Chrome windows to use the rightMain operation *unless* it is a Developer Tools window. In that case I want it to use the leftRight operation. I can't use title-order-regex here because if it doesn't see the regex, it won't skip the leftRight operation and that will cause one of my other Chrome windows to use it which I don't want. Also, I could have multiple Developer Tools windows which also makes title-order-regex unusable. So instead I just write my own free form operation.
+      var title = windowObject.title();
+      if (title !== undefined && title.match(/^Developer\sTools\s-\s.+$/)) {
+        windowObject.doOperation(leftRight);
+      } else {
+        windowObject.doOperation(rightMain);
+      }
+    }],
+    "ignore-fail" : true,
     "repeat" : true
   }
 });
