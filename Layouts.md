@@ -104,13 +104,14 @@ var focusITerm = slate.operation("focus", { "app" : "iTerm" });
 
 // Create the layout itself
 var threeMonitorsLayout = slate.layout("threeMonitors", {
-  "_before_" : { "operations" : hideSpotify },
-  "_after_" : {"operations" : focusITerm },
+  "_before_" : { "operations" : hideSpotify }, // before the layout is activated, hide Spotify
+  "_after_" : {"operations" : focusITerm }, // after the layout is activated, focus iTerm
   "Adium" : {
     "operations" : [rightChatBar, leftBottomLeft],
-    "ignore-fail" : true,
-    "title-order" : ["Contacts"],
-    "repeat-last" : true
+    "ignore-fail" : true, // Adium's Contacts window cannot be resized, so  the operationrightChatBar will fail.
+                          // No big deal, if we ignore the failure Slate will move on to leftBottomLeft.
+    "title-order" : ["Contacts"], // Make sure we apply rightChatBar to the Contacts window
+    "repeat-last" : true // If I have more that two Adium windows, just use leftBottomLeft on the rest of them.
   },
   "MacVim" : {
     "operations" : [middleTopLeft, middleTopRight],
