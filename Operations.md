@@ -45,7 +45,7 @@ Will bind both `pad1+ctrl` and `pad2+ctrl` to the `hide` operation.
 
 This is not technically an operation, but you can bind a JavaScript function to a keystroke. The function will have one parameter: the currently focused [window object](https://github.com/jigish/slate/wiki/Window-Object).
 
-```
+```javascript
 slate.bind(keystroke, function(windowObject) {
   // do something with windowObject
 });
@@ -61,7 +61,7 @@ Global configs only. No Operation specific configs available.
 
 #### Move/Resize the window any which way ####
 
-```
+```javascript
 var move = slate.operation("move", {
   "x" : topLeftX,
   "y" : topLeftY,
@@ -79,7 +79,7 @@ var move = slate.operation("move", {
 
 #### Example ####
 
-```
+```javascript
 var move = slate.operation("move", {
   "x" : screenOriginX,
   "y" : screenOriginY,
@@ -102,7 +102,7 @@ Global configs only. No Operation specific configs available.
 
 #### Resize the window ####
 
-```
+```javascript
 var resize = slate.operation("resize", {
   "width" : width,
   "height" : height,
@@ -116,7 +116,7 @@ var resize = slate.operation("resize", {
 
 #### Example ####
 
-```
+```javascript
 var resize = slate.operation("resize", {
   "width" : "+10%",
   "height" : "+0"
@@ -137,7 +137,7 @@ Global configs and:
 
 #### Push the window to the edge of the screen ####
 
-```
+```javascript
 var push = slate.operation("push", {
   "direction" : direction,
   "style" : style,
@@ -151,7 +151,7 @@ var push = slate.operation("push", {
 
 #### Example ####
 
-```
+```javascript
 var push = slate.operation("push", {
   "direction" : "up",
   "style" : "bar-resize:screenSizeY/2"
@@ -169,7 +169,7 @@ Global configs only. No Operation specific configs available.
 
 #### Nudge the window in any direction ####
 
-```
+```javascript
 var nudge = slate.operation("nudge", {
   "x" : x,
   "y" : y
@@ -181,7 +181,7 @@ var nudge = slate.operation("nudge", {
 
 #### Example ####
 
-```
+```javascript
 var nudge = slate.operation("nudge", {
   "x" : "-100",
   "y" : "+0"
@@ -200,7 +200,7 @@ Global configs and:
 
 #### Throw the window to any screen's origin ####
 
-```
+```javascript
 var throw = slate.operation("throw", {
   "x" : topLeftX,
   "y" : topLeftY,
@@ -218,7 +218,7 @@ var throw = slate.operation("throw", {
 
 #### Example ####
 
-```
+```javascript
 var throw = slate.operation("throw", {
   "screen" : "1",
   "width" : "screenSizeX",
@@ -237,7 +237,7 @@ Global configs only. No Operation specific configs available.
 
 #### Move/Resize the window into a corner ####
 
-```
+```javascript
 var corner = slate.operation("corner" {
   "direction" : direction,
   "width" : width,
@@ -253,7 +253,7 @@ var corner = slate.operation("corner" {
 
 #### Example ####
 
-```
+```javascript
 var corner = slate.operation("corner", {
   "direction" : "top-left",
   "width" : "screenSizeX/2",
@@ -272,7 +272,7 @@ Global configs only. No Operation specific configs available.
 
 #### Execute a shell command ####
 
-```
+```javascript
 var shell = slate.operation("shell", {
   "command" : command,
   "wait" : waitForExit,
@@ -286,7 +286,7 @@ var shell = slate.operation("shell", {
 
 #### Example ####
 
-```
+```javascript
 var shell = slate.operation("shell", {
   "command" : "/opt/local/bin/mvim",
   "wait" : true,
@@ -305,7 +305,7 @@ Global configs only. No Operation specific configs available.
 
 #### Hide one or more applications ####
 
-```
+```javascript
 var hide = slate.operation("hide", {
   "app" : applications
 });
@@ -315,7 +315,7 @@ var hide = slate.operation("hide", {
 
 #### Example ####
 
-```
+```javascript
 var hide = slate.operation("hide", {
   "app" : ["iTerm", "Google Chrome"]
 });
@@ -332,7 +332,7 @@ Global configs only. No Operation specific configs available.
 
 #### Show one or more applications ####
 
-```
+```javascript
 var show = slate.operation("show", {
   "app" : applications
 });
@@ -342,7 +342,7 @@ var show = slate.operation("show", {
 
 #### Example ####
 
-```
+```javascript
 var show = slate.operation("show", {
   "app" : ["iTerm", "Google Chrome"]
 });
@@ -359,7 +359,7 @@ Global configs only. No Operation specific configs available.
 
 #### Toggle one or more applications ####
 
-```
+```javascript
 var toggle = slate.operation("toggle", {
   "app" : applications
 });
@@ -369,7 +369,7 @@ var toggle = slate.operation("toggle", {
 
 #### Example ####
 
-```
+```javascript
 var toggle = slate.operation("toggle", {
   "app" : ["iTerm", "Google Chrome"]
 });
@@ -388,7 +388,7 @@ Global configs only. No Operation specific configs available.
 
 ### Chain multiple operations to one binding ###
 
-```
+```javascript
 var chain = slate.operation("chain", {
   "operations" : operations
 });
@@ -398,7 +398,7 @@ var chain = slate.operation("chain", {
 
 #### Example ####
 
-```
+```javascript
 var pushUp = slate.operation("push", { "direction" : "up" });
 var pushRight = slate.operation("push", { "direction" : "right" });
 var pushDown = slate.operation("push", { "direction" : "down" });
