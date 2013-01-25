@@ -301,6 +301,33 @@ Will bind the keystroke ctrl-1 to run the command `/opt/local/bin/mvim` with the
 
 Global configs only. No Operation specific configs available.
 
+## <a name="hide"/>`hide` ##
+
+#### Hide one or more applications ####
+
+```
+var hide = slate.operation("hide", {
+  "app" : applications
+});
+```
+
+- `applications` - the list of applications to hide. can be a String with a single application name, an Array with multiple application name Strings or a Function that returns one of them. You may also specify `"current"`, `"all"`, or `"all-but:'APP_NAME'"` for the application name. `"current"` will apply to the currently focused application, `"all"` will apply to all open applications and `"all-but:'APP_NAME'"` will apply to all open applications except `APP_NAME`. Note that when trying to hide `"all"` it will not work as intended because OS X will not allow every visible app to be hidden. Hiding `"all"` will hide all apps but OS X will auto-show one of the apps that were hidden.
+
+#### Example ####
+
+```
+var hide = slate.operation("hide", {
+  "app" : ["iTerm", "Google Chrome"]
+});
+slate.bind("1:ctrl", hide);
+```
+
+Will bind the keystroke ctrl-1 to hide iTerm and Google Chrome.
+
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
+
 ***
 ***
 
@@ -314,23 +341,7 @@ Global configs only. No Operation specific configs available.
 
 
 
-## <a name="hide"/>`hide` ##
-Hide one or more applications: `hide applications`
 
-        applications = a comma separated list of application names. Individual application names must be
-                       surrounded by quotes. You can also specify `current`, `all`, or `all-but:` for the
-                       Application name (no quotes). `current` will apply to the currently focused
-                       application, `all` will apply to all open applications and `all-but:'APP_NAME'` will
-                       apply to all open applications except `APP_NAME`. Note that when trying to hide `all`
-                       it will not work as intended because OS X will not allow every visible app to be
-                       hidden. Hiding `all` will hide all apps but OS X will auto-show one of the apps that
-                       were hidden.
-
-    Example:
-
-        bind 1:ctrl hide 'iTerm','Google Chrome'
-
-    Will bind the keystroke ctrl-1 to hide iTerm and Google Chrome.
 
 ## <a name="show"/>`show` ##
 Show one or more applications: `show applications`
