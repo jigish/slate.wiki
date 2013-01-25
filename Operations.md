@@ -1,5 +1,7 @@
 This page lists all Slate operations.
 
+- [`move`](#wiki-move)
+
 # Basics #
 
 ## The Operation Object ##
@@ -36,7 +38,7 @@ slate.bind(keystroke, function(windowObject) {
 
 Global configs only. No Operation specific configs available.
 
-## `move` ##
+## <a name="move"/>`move` ##
 
 #### Move/Resize the window any which way ####
 
