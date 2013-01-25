@@ -30,3 +30,30 @@ This will create an operation that activates the layout with the name `layoutNam
 
 ## Description
 
+When creating layouts using the [`slate.layout`](https://github.com/jigish/slate/wiki/JavaScript-Configs#wiki-slate-layout) function, two parameters are needed: the `name` of the layout and a hash containing the description of the layout.
+
+### Layout Name ###
+
+The layout name should be a String and cannot be `undefined`. e.g. `"myLayout"`
+
+### Layout Description ###
+
+The layout description should be a hash (cannot be `undefined`) in the following form:
+
+```javascript
+{
+  app : params,
+  app : params,
+  ...
+}
+```
+
+#### `app` ####
+
+The name of the Application. This must be a String.
+
+#### `params` ####
+
+A hash that contains a description of what to do with the Application.
+
+### Examples ###
