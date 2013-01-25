@@ -1,3 +1,3 @@
 - Appetizer
 - Main Course
--- The `slate` JavaScript Object
+    - The `slate` JavaScript Object
