@@ -76,7 +76,7 @@ The `slate` object is aliased to `S`. For example, instead of calling `slate.log
 
 ## `slate` Config APIs ##
 
-### `slate.config` ###
+### <a name="slate-config"/>`slate.config` ###
 
 Set a Slate [global config](https://github.com/jigish/slate/wiki/Global-Configs).
 
@@ -91,7 +91,7 @@ slate.config(name, value);
 
 Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global-Configs).
 
-### `slate.configAll` ###
+### <a name="slate-configAll"/>`slate.configAll` ###
 
 Batch set Slate [global configs](https://github.com/jigish/slate/wiki/Global-Configs).
 
@@ -109,7 +109,7 @@ slate.configAll({
 
 Here is a [list of possible configs](https://github.com/jigish/slate/wiki/Global-Configs).
 
-### `slate.operation` ###
+### <a name="slate-operation"/>`slate.operation` ###
 
 Create a Slate [operation](https://github.com/jigish/slate/wiki/Operations).
 
@@ -125,7 +125,7 @@ var object = slate.operation(name, params);
 
 Here is  [list of possible operations](https://github.com/jigish/slate/wiki/Operations).
 
-### `slate.operationFromString` ###
+### <a name="slate-operationFromString"/>`slate.operationFromString` ###
 
 Create a Slate operation using the [original Slate config style](https://github.com/jigish/slate/blob/master/README.md#operation).
 
@@ -140,7 +140,7 @@ var object = slate.operationFromString(operationString);
 
 Here is the [original-style config reference](https://github.com/jigish/slate/blob/master/README.md#operation).
 
-### `slate.bind` ###
+### <a name="slate-bind"/>`slate.bind` ###
 
 Bind a [keystroke](https://github.com/jigish/slate/wiki/Keystrokes) to an action.
 
@@ -155,7 +155,7 @@ slate.bind(keystroke, action, repeat);
 
 Here is an [explanation of how keystrokes work](https://github.com/jigish/slate/wiki/Keystrokes).
 
-### `slate.bindAll` ###
+### <a name="slate-bindAll"/>`slate.bindAll` ###
 
 Batch bind [keystrokes](https://github.com/jigish/slate/wiki/Keystrokes) to actions.
 
@@ -173,7 +173,7 @@ slate.bindAll({
 
 Here is an [explanation of how keystrokes work](https://github.com/jigish/slate/wiki/Keystrokes).
 
-### `slate.layout` ###
+### <a name="slate-layout"/>`slate.layout` ###
 
 Create a Slate [layout](https://github.com/jigish/slate/wiki/Layouts).
 
@@ -193,7 +193,7 @@ var name = slate.layout(name, {
 
 Here is an [in depth explanation of layouts](https://github.com/jigish/slate/wiki/Layouts).
 
-### `slate.default` ###
+### <a name="slate-default"/>`slate.default` ###
 
 Set a [default action](https://github.com/jigish/slate/wiki/Defaults) to be performed when a particular screen configuration is seen.
 
@@ -208,7 +208,7 @@ slate.default(screenConfig, action);
 
 Here is an [in depth explanation of defaults](https://github.com/jigish/slate/wiki/Defaults).
 
-### `slate.source` ###
+### <a name="slate-source"/>`slate.source` ###
 
 Load another Slate configuration file.
 
