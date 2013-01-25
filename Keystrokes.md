@@ -1,5 +1,27 @@
 Keystrokes are the way you describe key combinations to Slate. This page describes them in detail.
 
+## Usage
+
+Keystrokes are used in the `slate.bind` function:
+
+```javascript
+slate.bind(keystroke, operation);
+```
+
+This will bind `operation` to run when they key combination described by `keystroke` is pressed.
+
+## Description
+
+There are two types of keystrokes. [Normal](#wiki-normal-keystrokes) and [Modal](#wiki-modal-keystrokes). 
+
+### <a name="normal-keystrokes"/>Normal Keystrokes ###
+
+Normal keystrokes activate as you would expect. When the keystroke is pressed, the binding activates.
+
+### <a name="modal-keystrokes"/>Modal Keystrokes ###
+
+Modal keystrokes activate by defining a modal keystroke that will put Slate into Modal Mode. When in this mode, Slate's menu bar icon will turn blue and Slate will listen for another key press to activate the binding. Once a binding is activated, Modal Mode will end. You may also specify an option that will cause Modal Mode to not exit when the binding is pressed. Instead it will exit if you press the modal keystroke again or use the config [`modalEscapeKey`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-modalEscapeKey) to specify a modal exit key.
+
 ## <a name="allowed-keys"/>Allowed Keys
 
 **Note:** If you bind any binding to cmd-tab or cmd-shift-tab, Slate will completely disable the default Mac OS X Application switcher!
