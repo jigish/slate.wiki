@@ -20,7 +20,7 @@ Normal keystrokes activate as you would expect. When the keystroke is pressed, t
 
 ### <a name="modal-keystrokes"/>Modal Keystrokes ###
 
-Modal keystrokes activate by defining a modal keystroke that will put Slate into Modal Mode. When in this mode, Slate's menu bar icon will turn blue and Slate will listen for another key press to activate the binding. Once a binding is activated, Modal Mode will end. You may also specify an option that will cause Modal Mode to not exit when the binding is pressed. Instead it will exit if you press the modal keystroke again or use the config [`modalEscapeKey`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-modalEscapeKey) to specify a modal exit key.
+Modal keystrokes activate by defining a modal keystroke that will put Slate into Modal Mode. When in this mode, Slate's menu bar icon will turn blue and Slate will listen for another key press to activate the binding. Once a binding is activated, Modal Mode will end. You may also specify an option that will cause Modal Mode to not exit when the binding is pressed. Instead it will exit if you press the modal keystroke again or use the config [`modalEscapeKey`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-modalEscapeKey) to specify a modal escape key.
 
 ## <a name="allowed-keys"/>Allowed Keys
 
