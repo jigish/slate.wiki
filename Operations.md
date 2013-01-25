@@ -490,10 +490,37 @@ slate.bind("1:ctrl", sequence);
 ```
 
 Will bind the keystroke ctrl-1 to first focus the window to the right, then push the previously focused window to the left, then push the newly focused window to the right.
-
 #### Available Configs ####
 
 Global configs only. No Operation specific configs available.
+
+## <a name="layout"/>`layout` ##
+
+#### Activate a layout ####
+
+```javascript
+var layout = slate.operation("layout", {
+  "name" : name
+});
+```
+
+- `name` - the name of the [layout](https://github.com/jigish/slate/wiki/Layouts) to activate (set using the [`slate.layout`](https://github.com/jigish/slate/wiki/Layouts) function). must be a String or a function that returns a String.
+
+#### Example ####
+
+```javascript
+var layout = slate.operation("layout", {
+  "name" : "myLayout"
+});
+slate.bind("1:ctrl", layout);
+```
+
+Will bind the keystroke ctrl-l to activate the [layout](https://github.com/jigish/slate/wiki/Layouts) called `myLayout`.
+
+#### Available Configs ####
+
+Global configs and:
+- [`layoutFocusOnActivate`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-layoutFocusOnActivate)
 
 ***
 ***
@@ -515,16 +542,7 @@ Global configs only. No Operation specific configs available.
 
 
 
-## <a name="layout"/>`layout` ##
-Activate a layout: `layout name`
 
-        name = the name of the layout to activate (set using the layout directive)
-
-    Example:
-
-        bind 1:ctrl layout myLayout
-
-    Will bind the keystroke ctrl-l to activate the layout called `myLayout`. Note that the layout **must** be created before you bind it.
 
 
 
