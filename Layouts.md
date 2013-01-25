@@ -46,10 +46,31 @@ The layout description should be a hash (cannot be `undefined`) in the following
 
 ##### `app` #####
 
-The name of the Application. This must be a String.
+The name of the Application. This must be a String. e.g. `"iTerm"`
+
+You may also specify one of the following special application names:
+
+- `"_before_"` - this specifies what to do before the layout is activated
+- `"_after_"` - this specifies what to do after the layout is activated
 
 ##### `params` #####
 
 A hash that contains a description of what to do with the Application.
+
+```javascript
+{
+  "operations" : arrayOfOperationsOrFunctions,
+  "repeat" : repeat,
+  "repeat-last" : repeatLast,
+  "ignore-fail" : ignoreFail,
+  "main-first" : mainFirst,
+  "main-last" : mainLast,
+  "sort-title" : sortTitle,
+  "title-order" : titleOrder,
+  "title-order-regex" : titleOrderRegex
+}
+```
+
+
 
 ### Examples ###
