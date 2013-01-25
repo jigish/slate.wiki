@@ -78,7 +78,25 @@ A hash that contains a description of what to do with the Application.
 - `main-first` - (optional) if `true`, Slate will reorder the windows such that the main window will have an operation applied on it first. Does not work with `main-last`.
 - `main-last` - (optional) if `true`, Slate will reorder the windows such that the main window will have an operation applied on it last. Does not work with `main-first`.
 - `sort-title` - (optional) if `true`, Slate will reorder the windows such that they are sorter by title alphabetically increasing.
-- `title-order` - (optional) must be `undefined` or a String of semicolon separated window titles. If this is specified, Slate will start applying operations on windows based on the order specified in the String. Windows with titles not in the String will be after those with titles in the String. Does not work with `title-order-regex`.
-- `title-order-regex` - (optional) similar to `title-order` except you may specify a Regular Expression to match the titles against instead of the entire title. Note that once a match is seen, the next Regular Expression will be used to match. This means if you have two windows that match the same Regular Expression, only the first one will be matched. The second will not. Does not work with `title-order`
+- `title-order` - (optional) must be `undefined` or an Array of window titles. If this is specified, Slate will start applying operations on windows based on the order specified in the String. Windows with titles not in the String will be after those with titles in the String. Does not work with `title-order-regex`.
+- `title-order-regex` - (optional) similar to `title-order` except you may specify a Regular Expression to match the titles against instead of the entire title. Note that once a match is seen, the next Regular Expression will be used to match. This means if you have two windows that match the same Regular Expression, only the first one will be matched. The second will not. Does not work with `title-order`.
 
-### Examples ###
+**Note:** you may only specify the `arrayOfOperationsOrFunctions` when using the special application names `"_before_"` and `"_after_"`.
+
+### Example ###
+
+```
+var hideSpotify = slate.operation("hide", { "app" : "Spotify" });
+var focusITerm = slate.operation("focus", { "app" : "iTerm" });
+slate.layout("myLayout", {
+  "_before_" : { "operations" : hideSpotify },
+  "_after_" : {"operations" : focusITerm },
+  "Adium" : {
+    "ignore-fail" : true,
+    "title-order" : []
+  },
+  "MacVim" : {
+    "repeat" : true
+  }
+});
+```
