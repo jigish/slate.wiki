@@ -85,9 +85,7 @@ A hash that contains a description of what to do with the Application.
 
 ### Example ###
 
-** UNDER CONSTRUCTION **
-
-This example is huge, but it uses all of the possible options so you can see how they are used.
+This example is huge, but it uses all of the possible options so you can see how they are used. Well, all except for `main-last`. I have no use for it but it works very similar to `main-first` (see `Xcode` below).
 
 ```javascript
 // order screens left to right so they are easier to reference
@@ -110,18 +108,22 @@ var threeMonitorsLayout = slate.layout("threeMonitors", {
     "operations" : [rightChatBar, leftBottomLeft],
     "ignore-fail" : true, // Adium's Contacts window cannot be resized, so the operation rightChatBar will fail.
                           // No big deal, if we ignore the failure Slate will happily move on to leftBottomLeft.
-    "title-order" : ["Contacts"], // Make sure we apply rightChatBar to the Contacts window
+    "title-order" : ["Contacts"], // Make sure the window with the title "Contacts" gets ordered first so that
+                                  // we apply the operation rightChatBar to the Contacts window.
     "repeat-last" : true // If I have more that two Adium windows, just use leftBottomLeft on the rest of them.
   },
   "MacVim" : {
     "operations" : [middleTopLeft, middleTopRight],
-    "title-order-regex" : ["^\.slate(\.js)?.+$"]
-    "repeat" : true
+    "title-order-regex" : ["^\.slate(\.js)?.+$"] // If we see a window whose title matches this regex, order
+                                                 // it first. Or in other words, if I'm editing my .slate or
+                                                 // .slate.js in MacVim, make sure it uses middleTopLeft.
+    "repeat" : true // If I have more than two MacVim windows, keep applying middleTopLeft and middleTopRight.
   },
   "iTerm" : {
     "operations" : [middleBottomLeft, middleBottomMiddle, middleBottomRight],
-    "sort-title" : true,
-    "repeat" : true
+    "sort-title" : true, // I have my iTerm window titles prefixed with the window number e.g. "1. bash".
+                         // Sorting by title ensures that my iTerm windows always end up in the same place.
+    "repeat" : true // If I have more than three iTerm windows, keep applying the three operations above.
   },
   "Google Chrome" : {
     "operations" : [function(windowObject) {
@@ -137,8 +139,25 @@ var threeMonitorsLayout = slate.layout("threeMonitors", {
         windowObject.doOperation(rightMain);
       }
     }],
-    "ignore-fail" : true,
-    "repeat" : true
+    "ignore-fail" : true, // Chrome has issues sometimes so I add ignore-fail so that Slate doesn't stop the
+                          // layout if Chrome is being stupid.
+    "repeat" : true // Keep repeating the function above for all windows in Chrome.
+  },
+  "Xcode" : {
+    "operations" : [middleTopBar, leftRight],
+    "main-first" : true, // I want the main window of Xcode to always go to middleTopBar. Any other windows
+                         // should use leftRight. So main-first in conjunction with repeat-last is perfect.
+    "repeat-last" : true // If I have more than two Xcode windows, keep applying leftRight.
   }
 });
+
+// bind the layout to activate when I press Control and the Enter key on the number pad.
+slate.bind("padEnter:ctrl", slate.operation("layout", { "name" : threeMonitorsLayout }));
+
+// default the layout so it activates when I plug in my two external monitors.
+slate.default(["1920x1080","1680x1050","2560x1440"], threeMonitorsLayout);
+
+// ...
+
+// Profit.
 ```
