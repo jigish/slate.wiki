@@ -522,138 +522,269 @@ Will bind the keystroke ctrl-l to activate the [layout](https://github.com/jigis
 Global configs and:
 - [`layoutFocusOnActivate`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-layoutFocusOnActivate)
 
-***
-***
-
-# UNDER CONSTRUCTION BELOW THIS LINE #
-
-***
-***
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## <a name="snapshot"/>`snapshot` ##
-Create a snapshot of your current window locations: `snapshot name options`
 
-        name = the name of the snapshot to create (used in delete-snapshot and activate-snapshot)
-        options = (optional) a semicolon separated list of any of the following options:
-          save-to-disk -> saves the snapshot to disk so Slate will load it when it starts up next
-          stack -> treats this snapshot as stack so you can use this binding multiple times to push snapshots on the stack
+#### Create a snapshot of your current window locations ####
 
-    Example:
+```javascript
+var snapshot = slate.operation("snapshot", {
+  "name" : name,
+  "save" : saveToDisk,
+  "stack" : isStack
+});
+```
 
-         bind 1:ctrl snapshot theName save-to-disk;stack
+- `name` - the name of the snapshot to create (used in `delete-snapshot` and `activate-snapshot`). can be a String or a function that returns a String.
+- `saveToDisk` - (optional) if `true`, saves the snapshot to disk so Slate will load it when it starts up next. can be `undefined`, a Boolean or a function that returns a Boolean.
+- `isStack` - (optional) if `true`, treats this snapshot as stack so you can use this binding multiple times to push snapshots on the stack. if `false` or `undefined` only one snapshot will be stored, overwriting any previous snapshot that existed for this `name`. can be `undefined`, a Boolean or a function that returns a Boolean.
 
-    Will bind the keystroke ctrl-1 to create a snapshot called `theName`, save that snapshot to disk, and treat it as a stack so you can hit the keystroke multiple times to push snapshots onto the stack.
+#### Example ####
 
-    **Note:** There is a menu option to take a snapshot of the current screen configuration.
+```javascript
+var snapshot = slate.operation("snapshot", {
+  "name" : "theName",
+  "save" : true,
+  "stack" : true
+});
+slate.bind("1:ctrl", snapshot);
+```
+
+Will bind the keystroke ctrl-1 to create a snapshot called `"theName"`, save that snapshot to disk, and treat it as a stack so you can hit the keystroke multiple times to push snapshots onto the stack.
+
+**Note:** There is a menu option to take a snapshot of the current screen configuration.
+
+#### Available Configs ####
+
+Global configs and:
+- [`snapshotMaxStackSize`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-snapshotMaxStackSize)
 
 ## <a name="delete-snapshot"/>`delete-snapshot` ##
-Delete a snapshot: `delete-snapshot name options`
 
-        name = the name of the snapshot to delete
-        options = (optional) a semicolon separated list of any of the following options:
-          all -> if the snapshot is a stack (if it isn't, this option is useless), this will delete all snapshots in the
-                 stack (if this option is not specified, the default is to only delete the top snapshot of the stack).
+#### Delete a snapshot ####
 
-    Example:
+```javascript
+var deleteSnapshot = slate.operation("activate-snapshot", {
+  "name" : name,
+  "all" : all
+});
+```
 
-        bind 1:ctrl delete-snapshot theName all
+- `name` - the name of the snapshot to delete (same as the name in the `snapshot` operation)
+- `all` - (optional) if `true` and the snapshot is a stack (if it isn't a stack, this option is useless), this will delete all snapshots in the stack. if `undefined` or `false`, only delete the top snapshot of the stack. can be `undefined`, a Boolean or a function that returns a Boolean.
 
-    Will bind the keystroke ctrl-1 to delete the snapshot called `theName` if it exists. This will delete all instances of theName meaning if you have pushed multiple snapshots on the stack, it will completely clear them all.
+#### Example ####
+
+```javascript
+var deleteSnapshot = slate.operation("delete-snapshot", {
+  "name" : "theName",
+  "all" : true,
+});
+slate.bind("1:ctrl", deleteSnapshot);
+```
+
+Will bind the keystroke ctrl-1 to delete the snapshot called `theName` if it exists. This will delete all instances of theName meaning if you have pushed multiple snapshots on the stack, it will completely clear them all.
+
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
 
 ## <a name="activate-snapshot"/>`activate-snapshot` ##
-Activate a snapshot: `activate-snapshot name options`
 
-        name = the name of the snapshot to delete
-        options = (optional) a semicolon separated list of any of the following options:
-          delete -> this will delete the snapshot after activating it (if the snapshot is a stack, it will pop the top
-                    snapshot off and keep the rest)
+#### Activate a snapshot ####
 
-    Example:
+```javascript
+var activateSnapshot = slate.operation("activate-snapshot", {
+  "name" : name,
+  "delete" : delete
+});
+```
 
-        bind 1:ctrl activate-snapshot theName delete
+- `name` - the name of the snapshot to delete (same as the name in the `snapshot` operation)
+- `delete` - (optional) if `true` this will delete the snapshot after activating it (if the snapshot is a stack, it will pop the top snapshot off and keep the rest). if `undefined` or `false` the snapshot will be activated but not deleted. can be `undefined`, a Boolean or a function that returns a Boolean.
 
-    Will bind the keystroke ctrl-1 to activate the snapshot called `theName` if it exists. This will also delete the snapshot (or pop it off the stack if the snapshot is a stack).
+#### Example ####
 
-    **Note:** There is a menu option to activate the snapshot that you may have created using the menu option.
+```javascript
+var activateSnapshot = slate.operation("activate-snapshot", {
+  "name" : "theName",
+  "delete" : true,
+});
+slate.bind("1:ctrl", activateSnapshot);
+```
+
+Will bind the keystroke ctrl-1 to activate the snapshot called `theName` if it exists. This will also delete the snapshot (or pop it off the stack if the snapshot is a stack).
+
+**Note:** There is a menu option to activate the snapshot that you may have created using the menu option.
+
+#### Available Configs ####
+
+Global configs and:
+- [`snapshotTitleMatch`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-snapshotTitleMatch)
 
 ## <a name="hint"/>`hint` ##
-Show Window Hints (similar to Link Hints in Vimium except for Windows): `hint characters`
 
-        characters = (optional) a simple string of characters to be used for the hints. each hint consists of one
-                     character. if there are more windows than characters then some windows will not get hints.
-                     this string can contain any of the single character Allowed Keys. Letters may be upper case or
-                     lower case, but both will be bound to the lowercase letter for the hint. Using upper or lower
-                     case only changes how they are displayed. The default string of characters is
-                     "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+#### Show Window Hints (similar to Link Hints in Vimium except for Windows) ####
 
-    Example:
+```javascript
+var hint = slate.operation("hint", {
+  "characters" : characters
+});
+```
 
-        bind 1:ctrl hint QWERTYUIOP
+- `characters` - (optional) a string of characters to be used for the hints. each hint consists of one character. if there are more windows than characters then some windows will not get hints. this string can contain any of the single character Allowed Keys. Letters may be upper case or lower case, but both will be bound to the lowercase letter for the hint. Using upper or lower case only changes how they are displayed. The default string of characters is "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789". can be `undefined`, a String, or a function that returns a String.
 
-    Will bind the keystroke ctrl-1 to show Window Hints using the letters `Q`, `W`, `E`, `R`, `T`, `Y`, `U`, `I`, `O`, and `P`.  This will show an overlay in the top-left corner of every window on screen containing one of those letters. While the overlays are showing, if one of those letters is pressed, the corresponding window will be focused. If there are more than 10 windows, some windows will not get hints. Pressing ESC will dismiss the hints.
+#### Example ####
 
-    **Note:** There are *tons* of config options to tweak this.
+```javascript
+var hint = slate.operation("hint", {
+  "characters" : "QWERTYUIOP"
+});
+slate.bind("1:ctrl", hint);
+```
+
+Will bind the keystroke ctrl-1 to show Window Hints using the letters `Q`, `W`, `E`, `R`, `T`, `Y`, `U`, `I`, `O`, and `P`.  This will show an overlay in the top-left corner of every window on screen containing one of those letters. While the overlays are showing, if one of those letters is pressed, the corresponding window will be focused. If there are more than 10 windows, some windows will not get hints. Pressing `ESC` or waiting 3 seconds will dismiss the hints.
+
+#### Available Configs ####
+
+Global configs and:
+- [`windowHintsBackgroundColor`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsBackgroundColor)
+- [`windowHintsWidth`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsWidth)
+- [`windowHintsHeight`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsHeight)
+- [`windowHintsFontColor`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsFontColor)
+- [`windowHintsFontName`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsFontName)
+- [`windowHintsFontSize`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsFontSize)
+- [`windowHintsDuration`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsDuration)
+- [`windowHintsRoundedCornerSize`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsRoundedCornerSize)
+- [`windowHintsIgnoreHiddenWindows`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsIgnoreHiddenWindows)
+- [`windowHintsTopLeftX`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsTopLeftX)
+- [`windowHintsTopLeftY`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsTopLeftY)
+- [`windowHintsOrder`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsOrder)
+- [`windowHintsShowIcons`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsShowIcons)
+- [`windowHintsSpread`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsSpread)
+- [`windowHintsSpreadSearchWidth`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsSpreadSearchWidth)
+- [`windowHintsSpreadSearchHeight`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsSpreadSearchHeight)
+- [`windowHintsSpreadPadding`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-windowHintsSpreadPadding)
 
 ## <a name="grid"/>`grid` ##
-Show a Grid to one-off resize and move windows: `grid options`
 
-        options is a whitespace separated list of:
-          padding:<integer> = the padding between cells
-          screenRef:width,height = width and height are integers specifying the width and height of the grid
-                                   (number of cells, not absolute size). screenRef is either the screenID or
-                                   screen resolution (widthxheight)
+#### Show a Grid to one-off resize and move windows ####
 
-    Example:
+```javascript
+var grid = slate.operation("grid", {
+  "grids" : grids
+  "padding" : padding
+});
+```
 
-        bind 1:ctrl grid padding:5 1680x1050:16,9 1050x1680:9,16
+- `grids` - a hash with the key as a [screen reference](https://github.com/jigish/slate/wiki/Screen-Object) (String reference only, no objects) and the value as a hash that looks like `{ "width" : widthOfGrid, "height" : heightOfGrid }` where `widthOfGrid` and `heightOfGrid` are the width and the height of the grid (number of cells, not absolute size).
+- `padding` - (optional) the padding between cells. defaults to `2`. can be an `undefined`, an Integer, or a function that returns an Integer.
 
-    Will bind the keystroke ctrl-1 to show Grids on each screen. The default width and height are 12. This will set the padding between the cells to be 5. Also, this will change the width and height of the grid on the monitor with the resolution 1680x1050 to 16 and 9 respectively. For the monitor with the resolution 1050x1680, it will set the width to 9 and height to 16. If you have multiple monitors, the Grid that is on the same screen as your mouse pointer will be focused. If you want to use a grid on a different monitor you **must** click it first and then click+drag.
+Example:
 
-    **Note:** There are a bunch of config options to tweak how this looks.
+```javascript
+var grid = slate.operation("grid", {
+  "grids" : {
+    "1680x1050" : {
+      "width" : 16
+      "height" : 9
+    },
+    "1050x1680" : {
+      "width" : 9
+      "height" : 16
+    }
+  },
+  "padding" : 5
+});
+slate.bind("1:ctrl", grid);
+```
+
+Will bind the keystroke ctrl-1 to show Grids on each screen. The default width and height are 12. This will set the padding between the cells to be 5. Also, this will change the width and height of the grid on the monitor with the resolution 1680x1050 to 16 and 9 respectively. For the monitor with the resolution 1050x1680, it will set the width to 9 and height to 16. If you have multiple monitors, the Grid that is on the same screen as your mouse pointer will be focused. If you want to use a grid on a different monitor you **must** click it first and then click+drag.
+
+#### Available Configs ####
+
+Global configs and:
+- [`gridBackgroundColor`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-gridBackgroundColor)
+- [`gridRoundedCornerSize`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-gridRoundedCornerSize)
+- [`gridCellBackgroundColor`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-gridCellBackgroundColor)
+- [`gridCellSelectedColor`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-gridCellSelectedColor)
+- [`gridCellRoundedCornerSize`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-gridCellRoundedCornerSize)
 
 ## <a name="relaunch"/>`relaunch` ##
-Relaunch Slate: `relaunch`
 
-    Example:
+#### Relaunch Slate ####
 
-        bind 1:ctrl relaunch
+```javascript
+var relaunch = slate.operation("relaunch");
+```
 
-    Will bind the keystroke ctrl-1 to relaunch Slate. This will also reload the `.slate` file from scratch.
+#### Example ####
+
+```javascript
+var relaunch = slate.operation("relaunch");
+slate.bind("1:ctrl", relaunch);
+```
+
+Will bind the keystroke ctrl-1 to relaunch Slate. This will also reload the `.slate` and `.slate.js` files from scratch.
+
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
 
 ## <a name="undo"/>`undo` ##
-Undo an Operation: `undo`
 
-    Example
+#### Undo an Operation ####
 
-        bind 1:ctrl undo
+```javascript
+var undo = slate.operation("undo");
+```
 
-    Will bind the keystroke ctrl-1 to undo the last binding that was triggered. By default you can undo up to the last 10 commands. This can be changed using the `undoMaxStackSize` config. Also, you can only undo movement-based operations. Focus-related operations will not undo.
+#### Example ####
+
+```javascript
+var undo = slate.operation("undo");
+slate.bind("1:ctrl", undo);
+```
+
+Will bind the keystroke ctrl-1 to undo the last binding that was triggered. By default you can undo up to the last 10 commands. This can be changed using the `undoMaxStackSize` config. Also, you can only undo movement-based operations. Focus-related operations will not undo.
+
+Global configs and:
+- [`undoMaxStackSize`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-undoMaxStackSize)
+- [`undoOps`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-undoOps)
 
 ## <a name="switch"/>`switch` ##
-\[Beta\] A Better Application Switcher: `switch`
 
-    If you bind any binding to cmd-tab or cmd-shift-tab, Slate will completely disable the default Mac OS X Application switcher!
+#### **BETA** A Better Application Switcher ####
 
-    Example:
+```javascript
+var switch = slate.operation("switch");
+```
 
-        bind tab:cmd switch
+#### Example ####
 
-    Will disable the default Mac OS X Application switcher and bind the keystroke cmd-tab to a better application switcher.
+```javascript
+var switch = slate.operation("switch");
+slate.bind("tab:cmd", switch);
+```
 
-     **Note:** There are *tons* of config options to tweak this.
+Will disable the default Mac OS X Application switcher and bind the keystroke cmd-tab to a better application switcher. Currently binding the switcher to cmd-tab is a bit buggy because of limitations on OS X's ability to detect cmd-tab keypresses (read: Apple doesn't want you to do that). Binding the switcher to another key combination will work fine.
+
+If you bind any binding to cmd-tab or cmd-shift-tab, Slate will completely disable the default Mac OS X Application switcher!
+
+Global configs and:
+- [`switchIconSize`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchIconSize)
+- [`switchIconPadding`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchIconPadding)
+- [`switchBackgroundColor`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchBackgroundColor)
+- [`switchSelectedBackgroundColor`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchSelectedBackgroundColor)
+- [`switchSelectedBorderColor`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchSelectedBorderColor)
+- [`switchSelectedBorderSize`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchSelectedBorderSize)
+- [`switchRoundedCornerSize`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchRoundedCornerSize)
+- [`switchOrientation`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchOrientation)
+- [`switchSecondsBeforeRepeat`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchSecondsBeforeRepeat)
+- [`switchSecondsBetweenRepeat`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchSecondsBetweenRepeat)
+- [`switchStopRepeatAtEdge`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchStopRepeatAtEdge)
+- [`switchOnlyFocusMainWindow`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchOnlyFocusMainWindow)
+- [`switchShowTitles`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchShowTitles)
+- [`switchFontColor`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchFontColor)
+- [`switchFontName`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchFontName)
+- [`switchFontSize`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchFontSize)
+- [`switchSelectedPadding`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-switchSelectedPadding)
