@@ -124,7 +124,11 @@ var threeMonitorsLayout = slate.layout("threeMonitors", {
   },
   "Google Chrome" : {
     "operations" : [function(windowObject) {
-      // I want all Google Chrome windows to use the rightMain operation *unless* it is a Developer Tools window. In that case I want it to use the leftRight operation. I can't use title-order-regex here because if it doesn't see the regex, it won't skip the leftRight operation and that will cause one of my other Chrome windows to use it which I don't want. Also, I could have multiple Developer Tools windows which also makes title-order-regex unusable. So instead I just write my own free form operation.
+      // I want all Google Chrome windows to use the rightMain operation *unless* it is a Developer Tools window.
+      // In that case I want it to use the leftRight operation. I can't use title-order-regex here because if it
+      // doesn't see the regex, it won't skip the leftRight operation and that will cause one of my other Chrome
+      // windows to use it which I don't want. Also, I could have multiple Developer Tools windows which also
+      // makes title-order-regex unusable. So instead I just write my own free form operation.
       var title = windowObject.title();
       if (title !== undefined && title.match(/^Developer\sTools\s-\s.+$/)) {
         windowObject.doOperation(leftRight);
