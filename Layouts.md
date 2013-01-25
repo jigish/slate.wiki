@@ -85,6 +85,9 @@ A hash that contains a description of what to do with the Application.
 
 ### Example ###
 
+** UNDER CONSTRUCTION **
+
+
 ```
 var hideSpotify = slate.operation("hide", { "app" : "Spotify" });
 var focusITerm = slate.operation("focus", { "app" : "iTerm" });
