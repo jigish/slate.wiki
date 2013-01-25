@@ -44,6 +44,30 @@ Normal keystrokes are Strings in the following form:
 
 Modal keystrokes activate by defining a modal keystroke that will put Slate into Modal Mode. When in this mode, Slate's menu bar icon will turn blue and Slate will listen for another key press to activate the binding. Once a binding is activated, Modal Mode will end. You may also specify an option that will cause Modal Mode to not exit when the binding is pressed. Instead it will exit if you press the modal keystroke again or use the config [`modalEscapeKey`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-modalEscapeKey) to specify a modal escape key.
 
+Modal Keystrokes are strings in the following form:
+
+```
+key:modal-keystroke[:toggle]
+```
+
+- `key` is one of the [Allowed Keys](#wiki-allowed-keys). This is the key that will activate the binding after the modal keystroke is pressed
+- `modal-keystroke` is a semicolon separated list of one of the [Allowed Keys](#wiki-allowed-keys) and any number of standard modifier keys. Possible standard modifier keys are:
+  - Control: `ctrl`
+  - Option/Alt: `alt`
+  - Command: `cmd`
+  - Shift: `shift`
+  - Function: `fn` (currently does not work with arrow keys)
+
+#### Examples ####
+
+`"1:f4"` - represents pressing the `f4` key to activate Modal Mode, then pressing `1`. This will cause Modal Mode to end.
+
+`"1:f4:toggle"` - represents pressing the `f4` key to activate Modal Mode, then pressing `1`. This will **not** cause Modal Mode to end, allowing you to press `1` again to activate the binding again without having to press `f4`.
+
+`"1:f4,ctrl"` - represents pressing the `f4` key and the modifier Control simultaneously to activate Modal Mode, then pressing `1`. This will cause Modal Mode to end after the binding is activated.
+
+`"1:f4,ctrl:toggle"` - represents pressing the `f4` key and the modifier Control simultaneously to activate Modal Mode, then pressing `1`. This will **not** cause Modal Mode to end after the binding is activated, allowing you to press `1` again to activate the binding again without having to press `f4`.
+
 ## <a name="allowed-keys"/>Allowed Keys
 
 **Note:** If you bind any binding to cmd-tab or cmd-shift-tab, Slate will completely disable the default Mac OS X Application switcher!
