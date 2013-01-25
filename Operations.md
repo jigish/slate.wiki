@@ -753,7 +753,7 @@ Global configs and:
 
 ## <a name="switch"/>`switch` ##
 
-#### **BETA** A Better Application Switcher ####
+#### **BETA** - A Better Application Switcher ####
 
 ```javascript
 var switch = slate.operation("switch");
