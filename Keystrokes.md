@@ -18,6 +18,26 @@ There are two types of keystrokes. [Normal](#wiki-normal-keystrokes) and [Modal]
 
 Normal keystrokes activate as you would expect. When the keystroke is pressed, the binding activates.
 
+Normal keystrokes are Strings in the following form:
+
+```
+"key:modifiers"
+```
+
+- `key` is one of the [Allowed Keys](#wiki-allowed-keys)
+- `modifiers` is a comma or semicolon separated list of standard modifier keys:
+  - Control: `ctrl`
+  - Option/Alt: `alt`
+  - Command: `cmd`
+  - Shift: `shift`
+  - Function: `fn` (currently does not work with arrow keys)
+
+#### Examples ####
+
+`1:ctrl` - represents pressing `1` and the modifier Control simultaneously
+`pad1:ctrl,shift` - represents pressing the `1` key on the number pad and the modifiers Control and Shift all simultaneously
+`f10:alt,cmd,fn` - represents pressing the `f10` key and the modifiers Option/Alt, Command and Function all simultaneously
+
 ### <a name="modal-keystrokes"/>Modal Keystrokes ###
 
 Modal keystrokes activate by defining a modal keystroke that will put Slate into Modal Mode. When in this mode, Slate's menu bar icon will turn blue and Slate will listen for another key press to activate the binding. Once a binding is activated, Modal Mode will end. You may also specify an option that will cause Modal Mode to not exit when the binding is pressed. Instead it will exit if you press the modal keystroke again or use the config [`modalEscapeKey`](https://github.com/jigish/slate/wiki/Global-Configs#wiki-modalEscapeKey) to specify a modal escape key.
