@@ -1,8 +1,29 @@
-This page lists all Slate operations.
+This page describes Slate operations.
 
+- [The Operation Object](#wiki-the-operation-object)
+- [Free Form](#wiki-free-form)
 - [`move`](#wiki-move)
-
-# Basics #
+- [`resize`](#wiki-resize)
+- [`push`](#wiki-push)
+- [`nudge`](#wiki-nudge)
+- [`throw`](#wiki-throw)
+- [`corner`](#wiki-corner)
+- [`shell`](#wiki-shell)
+- [`hide`](#wiki-hide)
+- [`show`](#wiki-show)
+- [`toggle`](#wiki-toggle)
+- [`chain`](#wiki-chain)
+- [`sequence`](#wiki-sequence)
+- [`layout`](#wiki-layout)
+- [`focus`](#wiki-focus)
+- [`snapshot`](#wiki-snapshot)
+- [`delete-snapshot`](#wiki-delete-snapshot)
+- [`activate-snapshot`](#wiki-activate-snapshot)
+- [`hint`](#wiki-hint)
+- [`grid`](#wiki-grid)
+- [`relaunch`](#wiki-relaunch)
+- [`undo`](#wiki-undo)
+- [`switch`](#wiki-switch)
 
 ## The Operation Object ##
 
@@ -18,9 +39,7 @@ slate.bind("pad2:ctrl", hide);
 
 Will bind both `pad1+ctrl` and `pad2+ctrl` to the `hide` operation.
 
-# List of Operations #
-
-## Free Form ##
+## Free Form Operations ##
 
 #### Run a JavaScript Function ####
 
