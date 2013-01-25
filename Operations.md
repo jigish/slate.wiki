@@ -259,10 +259,6 @@ var shell = slate.operation("shell", {
 - `waitForExit` - (optional) if `true`, block slate until the shell command exits. must be `undefined`, a Boolean or a function that returns a Boolean.
 - `workingDirectory` - (optional) the inital working directory to use when starting the command. must be `undefined`, a String or a function that returns a String. e.g. `"~/code"`.
 
-#### Available Configs ####
-
-Global configs only. No Operation specific configs available.
-
 #### Example ####
 
 ```
@@ -275,6 +271,10 @@ slate.bind("1:ctrl", shell);
 ```
 
 Will bind the keystroke ctrl-1 to run the command `/opt/local/bin/mvim` with the current working directory of `~/code`. Slate will also block until the command is done. Note that you may **not** use the tilda home directory shortcut within the command itself, it is only allowed within the path.
+
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
 
 ***
 ***
