@@ -1,7 +1,7 @@
 This page describes Slate operations.
 
 - [The Operation Object](#wiki-the-operation-object)
-- [Free Form](#wiki-free-form)
+- [Free Form Operations](#wiki-free-form-operations)
 - [`move`](#wiki-move)
 - [`resize`](#wiki-resize)
 - [`push`](#wiki-push)
@@ -25,7 +25,7 @@ This page describes Slate operations.
 - [`undo`](#wiki-undo)
 - [`switch`](#wiki-switch)
 
-## The Operation Object ##
+## <a name="the-operation-object"/>The Operation Object ##
 
 Using the method `slate.operation` will return an Operation object. This object can be used as a reference in other operations or APIs. In addition, you can run the operation at any time using the `run` function.
 
@@ -39,7 +39,7 @@ slate.bind("pad2:ctrl", hide);
 
 Will bind both `pad1+ctrl` and `pad2+ctrl` to the `hide` operation.
 
-## Free Form Operations ##
+## <a name="free-form-operations"/>Free Form Operations ##
 
 #### Run a JavaScript Function ####
 
@@ -98,7 +98,7 @@ Will bind the keystroke ctrl+numpad1 to moving the window to the screen at index
 
 Global configs only. No Operation specific configs available.
 
-## `resize` ##
+## <a name="resize"/>`resize` ##
 
 #### Resize the window ####
 
@@ -133,7 +133,7 @@ Will bind the keystroke ctrl+rightarrow to increase the width the current window
 Global configs and:
 - `resizePercentOf`
 
-## `push` ##
+## <a name="push"/>`push` ##
 
 #### Push the window to the edge of the screen ####
 
@@ -165,7 +165,7 @@ Will bind the keystroke alt-ctrl-uparrow to push the window so that it is aligne
 
 Global configs only. No Operation specific configs available.
 
-## `nudge` ##
+## <a name="nudge"/>`nudge` ##
 
 #### Nudge the window in any direction ####
 
@@ -196,7 +196,7 @@ Will bind the keystroke ctrl-shift-leftarrow to nudge the window `100` pixels to
 Global configs and:
 - `nudgePercentOf`
 
-## `throw` ##
+## <a name="throw"/>`throw` ##
 
 #### Throw the window to any screen's origin ####
 
@@ -233,7 +233,7 @@ Will bind the keystroke alt-ctrl-numpad1 to throw the window to the 2nd screen a
 
 Global configs only. No Operation specific configs available.
 
-## `corner` ##
+## <a name="corner"/>`corner` ##
 
 #### Move/Resize the window into a corner ####
 
@@ -268,7 +268,7 @@ Will bind the keystroke ctrl-1 to move the window to the top-left corner and res
 
 Global configs only. No Operation specific configs available.
 
-## `shell` ##
+## <a name="shell"/>`shell` ##
 
 #### Execute a shell command ####
 
@@ -314,7 +314,7 @@ Global configs only. No Operation specific configs available.
 
 
 
-## `hide` ##
+## <a name="hide"/>`hide` ##
 Hide one or more applications: `hide applications`
 
         applications = a comma separated list of application names. Individual application names must be
@@ -332,7 +332,7 @@ Hide one or more applications: `hide applications`
 
     Will bind the keystroke ctrl-1 to hide iTerm and Google Chrome.
 
-## `show` ##
+## <a name="show"/>`show` ##
 Show one or more applications: `show applications`
 
         applications = a comma separated list of application names. Individual application names must be
@@ -347,7 +347,7 @@ Show one or more applications: `show applications`
 
     Will bind the keystroke ctrl-1 to show (unhide) iTerm and Google Chrome.
 
-## `toggle` ##
+## <a name="toggle"/>`toggle` ##
 Toggle one or more applications: `toggle applications`
 
         applications = a comma separated list of application names. Individual application names must be
@@ -368,7 +368,7 @@ Toggle one or more applications: `toggle applications`
 
     **Note:** If you specify current in this toggle operation it will not toggle properly because after the current application is hidden, it is no longer the current application anymore.
 
-## `chain` ##
+## <a name="chain"/>`chain` ##
 Chain multiple operations to one binding: `chain opAndParams1 | opAndParams2 ...`
 
         opAndParamsX = any operation string (except sequence, hint and grid)
@@ -379,7 +379,7 @@ Chain multiple operations to one binding: `chain opAndParams1 | opAndParams2 ...
 
     Will bind the keystroke ctrl-1 to push up on the first press, then push right on the second press, then push down on the third press, the push left on the fourth press and rotate back to pushing up on the fifth press (etc).
 
-## `sequence` ##
+## <a name="sequence"/>`sequence` ##
 Activate a sequence of operations in one binding: `sequence opAndParams1 separator opAndParams 2 ...`
 
         opAndParamsX = any of the above operation strings (except chain and grid. hint must be last if present)
@@ -394,7 +394,7 @@ Activate a sequence of operations in one binding: `sequence opAndParams1 separat
     Will bind the keystroke ctrl-1 to first focus the window to the right, then push the previously focused window to the left, then push the newly focused window to the right. Obviously Hint will ignore `>` and `|` and just display because it doesn't care which window was focused.
 
 
-## `layout` ##
+## <a name="layout"/>`layout` ##
 Activate a layout: `layout name`
 
         name = the name of the layout to activate (set using the layout directive)
@@ -405,7 +405,7 @@ Activate a layout: `layout name`
 
     Will bind the keystroke ctrl-l to activate the layout called `myLayout`. Note that the layout **must** be created before you bind it.
 
-## `focus` ##
+## <a name="focus"/>`focus` ##
 Focus a window in a direction or from an application: `focus direction|app`
 
         direction = right|left|up|above|down|below|behind
@@ -421,7 +421,7 @@ Focus a window in a direction or from an application: `focus direction|app`
 
     Will bind the keystroke ctrl-1 to focus the main window of the application iTerm. The main window is the last focused window of that application.
 
-## `snapshot` ##
+## <a name="snapshot"/>`snapshot` ##
 Create a snapshot of your current window locations: `snapshot name options`
 
         name = the name of the snapshot to create (used in delete-snapshot and activate-snapshot)
@@ -437,7 +437,7 @@ Create a snapshot of your current window locations: `snapshot name options`
 
     **Note:** There is a menu option to take a snapshot of the current screen configuration.
 
-## `delete-snapshot` ##
+## <a name="delete-snapshot"/>`delete-snapshot` ##
 Delete a snapshot: `delete-snapshot name options`
 
         name = the name of the snapshot to delete
@@ -451,7 +451,7 @@ Delete a snapshot: `delete-snapshot name options`
 
     Will bind the keystroke ctrl-1 to delete the snapshot called `theName` if it exists. This will delete all instances of theName meaning if you have pushed multiple snapshots on the stack, it will completely clear them all.
 
-## `activate-snapshot` ##
+## <a name="activate-snapshot"/>`activate-snapshot` ##
 Activate a snapshot: `activate-snapshot name options`
 
         name = the name of the snapshot to delete
@@ -467,7 +467,7 @@ Activate a snapshot: `activate-snapshot name options`
 
     **Note:** There is a menu option to activate the snapshot that you may have created using the menu option.
 
-## `hint` ##
+## <a name="hint"/>`hint` ##
 Show Window Hints (similar to Link Hints in Vimium except for Windows): `hint characters`
 
         characters = (optional) a simple string of characters to be used for the hints. each hint consists of one
@@ -485,7 +485,7 @@ Show Window Hints (similar to Link Hints in Vimium except for Windows): `hint ch
 
     **Note:** There are *tons* of config options to tweak this.
 
-## `grid` ##
+## <a name="grid"/>`grid` ##
 Show a Grid to one-off resize and move windows: `grid options`
 
         options is a whitespace separated list of:
@@ -502,7 +502,7 @@ Show a Grid to one-off resize and move windows: `grid options`
 
     **Note:** There are a bunch of config options to tweak how this looks.
 
-## `relaunch` ##
+## <a name="relaunch"/>`relaunch` ##
 Relaunch Slate: `relaunch`
 
     Example:
@@ -511,7 +511,7 @@ Relaunch Slate: `relaunch`
 
     Will bind the keystroke ctrl-1 to relaunch Slate. This will also reload the `.slate` file from scratch.
 
-## `undo` ##
+## <a name="undo"/>`undo` ##
 Undo an Operation: `undo`
 
     Example
@@ -520,7 +520,7 @@ Undo an Operation: `undo`
 
     Will bind the keystroke ctrl-1 to undo the last binding that was triggered. By default you can undo up to the last 10 commands. This can be changed using the `undoMaxStackSize` config. Also, you can only undo movement-based operations. Focus-related operations will not undo.
 
-## `switch` ##
+## <a name="switch"/>`switch` ##
 \[Beta\] A Better Application Switcher: `switch`
 
     If you bind any binding to cmd-tab or cmd-shift-tab, Slate will completely disable the default Mac OS X Application switcher!
