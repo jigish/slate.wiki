@@ -16,7 +16,7 @@ And again, I want the keystroke `ctrl+1` to handle all of this. In the typical S
 
 Enter JavaScript Configs:
 
-```
+```javascript
 // Create Operations
 var pushRight = slate.operation("push", {
   "direction" : "right",
@@ -82,7 +82,7 @@ Set a Slate [global config](https://github.com/jigish/slate/wiki/Global-Configs)
 
 **Alias:** `S.config` or `S.cfg`
 
-```
+```javascript
 slate.config(name, value);
 ```
 
@@ -97,7 +97,7 @@ Batch set Slate [global configs](https://github.com/jigish/slate/wiki/Global-Con
 
 **Alias:** `S.configAll` or `S.cfga`
 
-```
+```javascript
 slate.configAll({
   name : value,
   name : value,
@@ -115,7 +115,7 @@ Create a Slate [operation](https://github.com/jigish/slate/wiki/Operations).
 
 **Alias:** `S.operation` or `S.op`
 
-```
+```javascript
 var object = slate.operation(name, params);
 ```
 
@@ -131,7 +131,7 @@ Create a Slate operation using the [original Slate config style](https://github.
 
 **Alias:** `S.operationFromString` or `S.opstr`
 
-```
+```javascript
 var object = slate.operationFromString(operationString);
 ```
 
@@ -146,7 +146,7 @@ Bind a [keystroke](https://github.com/jigish/slate/wiki/Keystrokes) to an action
 
 **Alias:** `S.bind` or `S.bnd`
 
-```
+```javascript
 slate.bind(keystroke, action, repeat);
 ```
 - `keystroke` - the keystroke used to activate this binding. must be a String. more information about how to set keystrokes can be found [here](https://github.com/jigish/slate/wiki/Keystrokes). e.g. `"1:ctrl"`.
@@ -161,7 +161,7 @@ Batch bind [keystrokes](https://github.com/jigish/slate/wiki/Keystrokes) to acti
 
 **Alias:** `S.bindAll` or `S.bnda`
 
-```
+```javascript
 slate.bindAll({
   keystroke : action, // this will cause repeat to be undefined
   keystroke : [action, repeat], // or you can just specify repeat like this
@@ -179,7 +179,7 @@ Create a Slate [layout](https://github.com/jigish/slate/wiki/Layouts).
 
 **Alias:** `S.layout` or `S.lay`
 
-```
+```javascript
 var name = slate.layout(name, {
   app : params,
   app : params,
@@ -199,7 +199,7 @@ Set a [default action](https://github.com/jigish/slate/wiki/Defaults) to be perf
 
 **Alias:** `S.default` or `S.def`
 
-```
+```javascript
 slate.default(screenConfig, action);
 ```
 
@@ -214,7 +214,7 @@ Load another Slate configuration file.
 
 **Alias:** `S.source` or `S.src`
 
-```
+```javascript
 var success = slate.source(filepath);
 ```
 
@@ -229,7 +229,7 @@ Execute a shell command and get the result.
 
 **Alias:** `S.shell`
 
-```
+```javascript
 var output = slate.shell(commandAndArgs, waitForExit, path);
 ```
 
@@ -244,7 +244,7 @@ Get the currently focused [window](https://github.com/jigish/slate/wiki/Window-O
 
 **Alias:** `S.window`
 
-```
+```javascript
 var windowObject = slate.window();
 ```
 
@@ -258,7 +258,7 @@ Get the window under the point specified.
 
 **Alias:** `S.windowUnderPoint`
 
-```
+```javascript
 var windowObject = slate.windowUnderPoint({
   "x" : xCoord,
   "y" : yCoord
@@ -277,7 +277,7 @@ Get the currently focused [app](https://github.com/jigish/slate/wiki/Application
 
 **Alias:** `S.app`
 
-```
+```javascript
 var appObject = slate.app();
 ```
 
@@ -291,7 +291,7 @@ Cycle through each [app](https://github.com/jigish/slate/wiki/Application-Object
 
 **Alias:** `S.eachApp`
 
-```
+```javascript
 slate.eachApp(function(appObject) {
   // do something with the appObject. this function will run once per running application.
 });
@@ -307,7 +307,7 @@ Get the currently focused [screen](https://github.com/jigish/slate/wiki/Screen-O
 
 **Alias:** `S.screen`
 
-```
+```javascript
 var screenObject = slate.screen();
 ```
 
@@ -321,7 +321,7 @@ Get the total number of screens.
 
 **Alias:** `S.screenCount`
 
-```
+```javascript
 var count = slate.screenCount();
 ```
 
@@ -333,7 +333,7 @@ Get the [screen object](https://github.com/jigish/slate/wiki/Screen-Object) for 
 
 **Alias:** `S.screenForRef`
 
-```
+```javascript
 var screenObject = slate.screenForRef(reference);
 ```
 
@@ -348,7 +348,7 @@ Get the screen under the point specified.
 
 **Alias:** `S.screenUnderPoint`
 
-```
+```javascript
 var screenObject = slate.screenUnderPoint({
   "x" : xCoord,
   "y" : yCoord
@@ -367,7 +367,7 @@ Check whether the given point is off screen or not.
 
 **Alias:** `S.isPointOffScreen`
 
-```
+```javascript
 var result = slate.isPointOffScreen({
   "x" : xCoord,
   "y" : yCoord
@@ -386,7 +386,7 @@ Check whether the given rectangle is off screen or not.
 
 **Alias:** `S.isRectOffScreen`
 
-```
+```javascript
 var result = slate.isRectOffScreen({
   "x" : xCoord,
   "y" : yCoord,
@@ -409,7 +409,7 @@ Cycle through each [screen](https://github.com/jigish/slate/wiki/Screen-Object).
 
 **Alias:** `S.eachScreen`
 
-```
+```javascript
 slate.eachScreen(function(screenObject) {
   // do something with the screenObject. this function will run once per screen.
 });
@@ -425,7 +425,7 @@ Log a message to the debug console. Useful when running the Debug version of Sla
 
 **Alias:** `S.log`
 
-```
+```javascript
 slate.log(message);
 ```
 
