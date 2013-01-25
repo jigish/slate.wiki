@@ -243,6 +243,39 @@ Will bind the keystroke ctrl-1 to move the window to the top-left corner and res
 
 Global configs only. No Operation specific configs available.
 
+## `shell` ##
+
+#### Execute a shell command ####
+
+```
+var shell = slate.operation("shell", {
+  "command" : command,
+  "wait" : waitForExit,
+  "path" : workingDirectory
+});
+```
+
+- `command` - the shell command to run. must be a String or a function that returns a String. e.g. `"/bin/echo hi"`.
+- `waitForExit` - (optional) if `true`, block slate until the shell command exits. must be `undefined`, a Boolean or a function that returns a Boolean.
+- `workingDirectory` - (optional) the inital working directory to use when starting the command. must be `undefined`, a String or a function that returns a String. e.g. `"~/code"`.
+
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
+
+#### Example ####
+
+```
+var shell = slate.operation("shell", {
+  "command" : "/opt/local/bin/mvim",
+  "wait" : true,
+  "path" : "~/code"
+});
+slate.bind("1:ctrl", shell);
+```
+
+Will bind the keystroke ctrl-1 to run the command `/opt/local/bin/mvim` with the current working directory of `~/code`. Slate will also block until the command is done. Note that you may **not** use the tilda home directory shortcut within the command itself, it is only allowed within the path.
+
 ***
 ***
 
@@ -254,21 +287,7 @@ Global configs only. No Operation specific configs available.
 
 
 
-## `shell` ##
-Execute a shell command: `shell options 'command'`
 
-        command = (required) the command to run. note that it is a quoted string.
-        options = (optional) a space separated list of:
-                   wait  - block slate until the shell command exits. Useful when using shell commands in a
-                           sequence binding
-                   path: - the inital working directory to use when starting the command. For example
-                           path:~/code would set the inital working directory to ~/code
-
-    Example:
-
-        bind 1:ctrl wait path:~/code '/opt/local/bin/mvim'
-
-    Will bind the keystroke ctrl-1 to run the command `/opt/local/bin/mvim` with the current working directory of `~/code`. Slate will also block until the command is done. Note that you may **not** use the tilda home directory shortcut within the command itself, it is only allowed within the path.
 
 ## `hide` ##
 Hide one or more applications: `hide applications`
