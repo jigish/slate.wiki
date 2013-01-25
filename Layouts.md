@@ -44,11 +44,11 @@ The layout description should be a hash (cannot be `undefined`) in the following
 }
 ```
 
-#### `app` ####
+##### `app` #####
 
 The name of the Application. This must be a String.
 
-#### `params` ####
+##### `params` #####
 
 A hash that contains a description of what to do with the Application.
 
