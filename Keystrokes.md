@@ -2,7 +2,7 @@ Keystrokes are the way you describe key combinations to Slate. This page describ
 
 ## Usage
 
-Keystrokes are used in the `slate.bind` function:
+### Keystrokes are used in the [`slate.bind`](https://github.com/jigish/slate/wiki/JavaScript-Configs#wiki-slate-bind) function ###
 
 ```javascript
 slate.bind(keystroke, operation);
