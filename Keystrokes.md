@@ -16,7 +16,7 @@ There are two types of keystrokes. [Normal](#wiki-normal-keystrokes) and [Modal]
 
 ### <a name="normal-keystrokes"/>Normal Keystrokes ###
 
-Normal keystrokes activate as you would expect. When the keystroke is pressed, the binding activates.
+Normal keystrokes activate as you might expect: when the keystroke is pressed, the binding activates.
 
 Normal keystrokes are Strings in the following form:
 
