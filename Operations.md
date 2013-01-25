@@ -384,6 +384,42 @@ Will bind the keystroke ctrl-1 to toggle iTerm and Google Chrome. Toggle meaning
 
 Global configs only. No Operation specific configs available.
 
+## <a name="chain"/>`chain` ##
+
+### Chain multiple operations to one binding ###
+
+```
+var chain = slate.operation("chain", {
+  "operations" : operations
+});
+```
+
+- operations - an Array containing a list of Operations (except hint, grid, and switch) or functions
+
+#### Example ####
+
+```
+var pushUp = slate.operation("push", { "direction" : "up" });
+var pushRight = slate.operation("push", { "direction" : "right" });
+var pushDown = slate.operation("push", { "direction" : "down" });
+var pushLeft = slate.operation("push", { "direction" : "left" });
+var chain = slate.operation("chain", {
+  "operations" : [
+    pushUp,
+    function(windowObject) { windowObject.doOperation(pushRight); },
+    pushDown,
+    pushLeft
+  ]
+});
+slate.bind("1:ctrl", chain);
+```
+
+Will bind the keystroke ctrl-1 to push up on the first press, then push right on the second press, then push down on the third press, the push left on the fourth press and rotate back to pushing up on the fifth press (etc).
+
+#### Available Configs ####
+
+Global configs only. No Operation specific configs available.
+
 ***
 ***
 
@@ -401,16 +437,7 @@ Global configs only. No Operation specific configs available.
 
 
 
-## <a name="chain"/>`chain` ##
-Chain multiple operations to one binding: `chain opAndParams1 | opAndParams2 ...`
 
-        opAndParamsX = any operation string (except sequence, hint and grid)
-
-    Example:
-
-        bind 1:ctrl chain push up | push right | push down | push left
-
-    Will bind the keystroke ctrl-1 to push up on the first press, then push right on the second press, then push down on the third press, the push left on the fourth press and rotate back to pushing up on the fifth press (etc).
 
 ## <a name="sequence"/>`sequence` ##
 Activate a sequence of operations in one binding: `sequence opAndParams1 separator opAndParams 2 ...`
