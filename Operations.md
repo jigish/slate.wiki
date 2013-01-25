@@ -1,6 +1,8 @@
 This page lists all Slate operations.
 
-- 
+- [The Operation Object](#the-operation-object)
+- [Free Form](#free-form)
+- [`move`](#move)
 
 # Basics #
 
