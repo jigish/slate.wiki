@@ -51,7 +51,7 @@ key:modal-keystroke[:toggle]
 ```
 
 - `key` is one of the [Allowed Keys](#wiki-allowed-keys). This is the key that will activate the binding after the modal keystroke is pressed
-- `modal-keystroke` is a semicolon separated list of one of the [Allowed Keys](#wiki-allowed-keys) and any number of standard modifier keys. Possible standard modifier keys are:
+- `modal-keystroke` is a comma or semicolon separated list of one of the [Allowed Keys](#wiki-allowed-keys) and any number of standard modifier keys. Possible standard modifier keys are:
   - Control: `ctrl`
   - Option/Alt: `alt`
   - Command: `cmd`
