@@ -81,7 +81,7 @@ A hash that contains a description of what to do with the Application.
 - `title-order` - (optional) must be `undefined` or an Array of window titles. If this is specified, Slate will start applying operations on windows based on the order specified in the String. Windows with titles not in the String will be after those with titles in the String. Does not work with `title-order-regex`.
 - `title-order-regex` - (optional) similar to `title-order` except you may specify a Regular Expression to match the titles against instead of the entire title. Note that once a match is seen, the next Regular Expression will be used to match. This means if you have two windows that match the same Regular Expression, only the first one will be matched. The second will not. Does not work with `title-order`.
 
-**Note:** you may only specify the `arrayOfOperationsOrFunctions` when using the special application names `"_before_"` and `"_after_"`.
+**Note:** you may **not** specify any option other than `arrayOfOperationsOrFunctions` when using the special application names `"_before_"` and `"_after_"`.
 
 ### Example ###
 
