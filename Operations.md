@@ -27,17 +27,48 @@ This page describes Slate operations.
 
 ## <a name="the-operation-object"/>The Operation Object ##
 
-Using the method `slate.operation` will return an Operation object. This object can be used as a reference in other operations or APIs. In addition, you can run the operation at any time using the `run` function.
+Using the method `slate.operation` will return an Operation object. This object can be used as a reference in other operations or APIs.
 
-#### Example ####
+#### Basic Example ####
 
 ```javascript
 var hide = slate.operation("hide", { "app" : "all" });
-slate.bind("pad1:ctrl", function() { hide.run(); });
 slate.bind("pad2:ctrl", hide);
 ```
 
-Will bind both `pad1+ctrl` and `pad2+ctrl` to the `hide` operation.
+Will bind `pad2+ctrl` to the `hide` operation.
+
+#### Functions ####
+
+##### `run` #####
+
+Run the operation. If the operation is performed on a window, it will be performed on the currently focused window.
+
+```javascript
+var hide = slate.operation("hide", { "app" : "all" });
+slate.bind("pad1:ctrl", function() { slate.log("hello"); hide.run(); });
+```
+
+Will bind `pad1+ctrl` to display "hello" to the OS X debug log and then run the `hide` operation.
+
+##### `duplicate` #####
+
+**Alias:** `dup`
+
+Duplicate the operation overriding the given parameters (keeping the parameters that are not given the same as the operation).
+
+```javascript
+var cornerTopLeft = slate.operation("corner", {
+  "direction" : "top-left",
+  "width" : "screenSizeX/2",
+  "height" : "screenSizeY/2"
+});
+var cornerTopRight = cornerTopLeft.dup({ "direction" : "top-right" });
+slate.bind("1:ctrl", cornerTopLeft);
+slate.bind("2:ctrl", cornerTopRight);
+```
+
+Will bind `1+ctrl` to move the currently focused window into the top-left corner and resize it to a quarter of the screen. This will also bind `2+ctrl` to move the currently focused window into the top-right corner and resize it to a quarter of the screen.
 
 ## <a name="free-form-operations"/>Free Form Operations ##
 
