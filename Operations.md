@@ -51,9 +51,7 @@ slate.bind("pad1:ctrl", function() { slate.log("hello"); hide.run(); });
 
 Will bind `pad1+ctrl` to display "hello" to the OS X debug log and then run the `hide` operation.
 
-##### `duplicate` #####
-
-**Alias:** `dup`
+##### `dup` #####
 
 Duplicate the operation overriding the given parameters (keeping the parameters that are not given the same as the operation).
 

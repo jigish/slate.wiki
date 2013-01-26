@@ -30,8 +30,6 @@ var height = rect.height;
 
 ### `isMain` ###
 
-**Alias:** `main`
-
 Returns `true` if this screen is the main screen, `false` otherwise.
 
 ```javascript

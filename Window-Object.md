@@ -17,8 +17,6 @@ var title = win.title();
 
 ### `topLeft` ###
 
-**Alias:** `tl`
-
 Return the top left point that represents this Window's location.
 
 ```javascript
@@ -72,8 +70,6 @@ var success = win.focus();
 
 ### `isMinimizedOrHidden` ###
 
-**Alias:** `hidden`
-
 Returns `true` if the Window is minimized or hidden, `false` if not.
 
 ```javascript
@@ -82,8 +78,6 @@ var isMinimizedOrHidden = win.isMinimizedOrHidden();
 ```
 
 ### `isMain` ###
-
-**Alias:** `main`
 
 Returns `true` if the Window is the main window of its Application, `false` if not.
 
@@ -118,8 +112,6 @@ var success = win.resize({
 ```
 
 ### `doOperation` ###
-
-**Alias:** `do`
 
 Perform any [operation](https://github.com/jigish/slate/wiki/Operations) on the window. Returns `true` if the operation succeeded, `false` if it did not.
 
