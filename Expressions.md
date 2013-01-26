@@ -50,8 +50,13 @@ randomn    e.g. randomn(10) = 4 (random integer between 0 and parameter-1)
 
 ### `screenOriginX+(screenSizeX)/2` ###
 
-This will be the x direction midpoint on the current screen.
+This will be the x midpoint on the current screen.
 
 ### `(screenSizeX-windowSizeX)/2` ###
 
 This will be half the difference between the current screen's width and current window's width
+
+### `screenOriginX+min({screenSizeX/2,windowSizeX})` ###
+
+This will be the the x midpoint on the current screen if half the current screen's width is less than the current window's width. Otherwise, if the current window's width is less than half the current screen's width, this will be the x point on the current screen that is the window's width in pixels away from the left side of
+the screen.
