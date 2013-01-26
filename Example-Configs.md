@@ -2,7 +2,7 @@
 
 ## User Configs
 * [Jigish's own .slate.js file](https://github.com/jigish/dotfiles/blob/master/slate.js)
-* [Jigish's old .slate file](https://github.com/jigish/dotfiles/blob/master/slate)
+* [Jigish's old .slate file](https://github.com/jigish/dotfiles/blob/master/slate) (not kept up to date anymore as I've switched to [JavaScript Configs](https://github.com/jigish/slate/wiki/JavaScript-Configs)
 * [@dmacdougall's .slate file](https://github.com/dmacdougall/dotfiles/blob/master/.slate)
 
 ## Inline Examples
