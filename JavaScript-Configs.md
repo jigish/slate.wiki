@@ -430,3 +430,7 @@ slate.log(message);
 ```
 
 - `message` - the message to log. must be a String.
+
+## Example JavaScript Config ##
+
+Here is my own [`.slate.js`](https://github.com/jigish/dotfiles/blob/master/slate.js).
