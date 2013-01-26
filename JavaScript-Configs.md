@@ -1,4 +1,4 @@
-This page documents the JavaScript config feature of Slate. This feature is available in Slate version 1.0.19 and above.
+This page documents the JavaScript config feature of Slate. This feature is available in Slate version 1.0.19 and above. It is advised that you update to the latest Slate as some of the APIs may have changed since 1.0.19.
 
 Many thanks to [mgax](https://github.com/mgax) for the initial code.
 
