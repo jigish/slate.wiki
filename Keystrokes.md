@@ -30,7 +30,6 @@ Normal keystrokes are Strings in the following form:
   - Option/Alt: `alt`
   - Command: `cmd`
   - Shift: `shift`
-  - Function: `fn` (currently does not work with arrow keys)
 
 #### Examples ####
 
