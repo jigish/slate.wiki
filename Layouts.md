@@ -99,6 +99,68 @@ var rightScreenRef = "2";
 // Create the various operations used in the layout
 var hideSpotify = slate.operation("hide", { "app" : "Spotify" });
 var focusITerm = slate.operation("focus", { "app" : "iTerm" });
+var leftBottomLeft = slate.operation("move", {
+  "screen" : leftScreenRef,
+  "x" : "screenOriginX",
+  "y" : "screenOriginY+(screenSizeY/2)",
+  "width" : "screenSizeX/2",
+  "height" "screenSizeY/2"
+});
+var leftRight = slate.operation("push", {
+  "screen" : leftScreenRef,
+  "direction" : "right",
+  "style" : "bar-resize:screenSizeX/2"
+});
+var middleTopBar = slate.operation("bar", {
+  "screen" : middleScreenRef,
+  "direction" : "up",
+  "style" "bar-resize:screenSizeY/2"
+});
+var middleTopRight = slate.operation("move", {
+  "screen" : middleScreenRef,
+  "x" : "screenOriginX+(screenSizeX/2)",
+  "y" : "screenOriginY",
+  "width" : "screenSizeX/2",
+  "height" "screenSizeY/2"
+});
+var middleTopLeft = slate.operation("move", {
+  "screen" : middleScreenRef,
+  "x" : "screenOriginX",
+  "y" : "screenOriginY",
+  "width" : "screenSizeX/2",
+  "height" "screenSizeY/2"
+});
+var middleBottomRight = slate.operation("move", {
+  "screen" : middleScreenRef,
+  "x" : "screenOriginX+(2*screenSizeX/3)",
+  "y" : "screenOriginY+(screenSizeY/2)",
+  "width" : "screenSizeX/3",
+  "height" "screenSizeY/2"
+});
+var middleBottomMiddle = slate.operation("move", {
+  "screen" : middleScreenRef,
+  "x" : "screenOriginX+(screenSizeX/3)",
+  "y" : "screenOriginY+(screenSizeY/2)",
+  "width" : "screenSizeX/3",
+  "height" "screenSizeY/2"
+});
+var middleBottomLeft = slate.operation("move", {
+  "screen" : middleScreenRef,
+  "x" : "screenOriginX",
+  "y" : "screenOriginY+(screenSizeY/2)",
+  "width" : "screenSizeX/3",
+  "height" "screenSizeY/2"
+});
+var rightChatBar = slate.operation("push", {
+  "screen" : rightScreenRef,
+  "direction" : "left",
+  "style" : "bar-resize:screenSizeX/9"
+});
+var rightMain = slate.operation("push", {
+  "screen" : rightScreenRef,
+  "direction" : "right",
+  "stule" : "bar-resize:8*screenSizeX/9"
+});
 
 // Create the layout itself
 var threeMonitorsLayout = slate.layout("threeMonitors", {
