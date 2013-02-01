@@ -17,6 +17,8 @@ var title = win.title();
 
 ### `topLeft` ###
 
+**Alias:** `tl`
+
 Return the top left point that represents this Window's location.
 
 ```javascript
@@ -70,6 +72,8 @@ var success = win.focus();
 
 ### `isMinimizedOrHidden` ###
 
+**Alias:** `hidden`
+
 Returns `true` if the Window is minimized or hidden, `false` if not.
 
 ```javascript
@@ -78,6 +82,8 @@ var isMinimizedOrHidden = win.isMinimizedOrHidden();
 ```
 
 ### `isMain` ###
+
+**Alias:** `main`
 
 Returns `true` if the Window is the main window of its Application, `false` if not.
 
@@ -99,6 +105,17 @@ var success = win.move({
 });
 ```
 
+### `isMovable` ###
+
+**Alias:** `movable`
+
+Returns `true` if this window can be moved, `false` otherwise.
+
+```javascript
+// assuming win is the Window Object
+var isMovable = win.isMovable();
+```
+
 ### `resize` ###
 
 Resize the window. You may use [Expressions](https://github.com/jigish/slate/wiki/Expressions) which will be evaluated based on the screen the window is on or the `"screen"` parameter in the parameter hash. Returns `true` if the resize succeeded, `false` if it did not.
@@ -111,13 +128,32 @@ var success = win.resize({
 });
 ```
 
+### `isResizable` ###
+
+**Alias:** `resizable`
+
+Returns `true` if this window can be resized, `false` otherwise.
+
+```javascript
+// assuming win is the Window Object
+var isResizable = win.isResizable();
+```
+
 ### `doOperation` ###
+
+**Alias:** `doop`
 
 Perform any [operation](https://github.com/jigish/slate/wiki/Operations) on the window. Returns `true` if the operation succeeded, `false` if it did not.
 
 ```javascript
 var push = slate.operation("push", { "direction" : "up" });
 var success = win.doOperation(push);
+```
+
+**OR**
+
+```javascript
+var success = win.doOperation("push", { "direction" : "up" });
 ```
 
 ### `screen` ###
