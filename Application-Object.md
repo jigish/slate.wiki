@@ -26,6 +26,8 @@ var name = app.name();
 
 ### `eachWindow` ###
 
+**Alias:** `ewindow`
+
 Loop over each [window](https://github.com/jigish/slate/wiki/Window-Object) within the Application and run a function for each one.
 
 ```javascript
@@ -38,6 +40,8 @@ var name = app.eachWindow(function(windowObject) {
 - `windowObject` - a [window object](https://github.com/jigish/slate/wiki/Window-Object) representing the current window in the loop.
 
 ### `mainWindow` ###
+
+**Alias:** `mwindow`
 
 Return the main [window](https://github.com/jigish/slate/wiki/Window-Object) of the Application or `undefined` if there is none.
 
