@@ -256,7 +256,7 @@ Here is a description of the JavaScript [window object](https://github.com/jigis
 
 Get the window under the point specified.
 
-**Alias:** `S.windowUnderPoint`
+**Alias:** `S.windowUnderPoint` or `S.wup`
 
 ```javascript
 var windowObject = slate.windowUnderPoint({
@@ -289,7 +289,7 @@ Here is a description of the JavaScript [application object](https://github.com/
 
 Cycle through each [app](https://github.com/jigish/slate/wiki/Application-Object).
 
-**Alias:** `S.eachApp`
+**Alias:** `S.eachApp` or `S.eapp`
 
 ```javascript
 slate.eachApp(function(appObject) {
@@ -319,7 +319,7 @@ Here is a description of the JavaScript [screen object](https://github.com/jigis
 
 Get the total number of screens.
 
-**Alias:** `S.screenCount`
+**Alias:** `S.screenCount` or `S.screenc`
 
 ```javascript
 var count = slate.screenCount();
@@ -331,7 +331,7 @@ var count = slate.screenCount();
 
 Get the [screen object](https://github.com/jigish/slate/wiki/Screen-Object) for the reference.
 
-**Alias:** `S.screenForRef`
+**Alias:** `S.screenForRef` or `S.screenr`
 
 ```javascript
 var screenObject = slate.screenForRef(reference);
@@ -346,7 +346,7 @@ Here is a description of the JavaScript [screen object](https://github.com/jigis
 
 Get the screen under the point specified.
 
-**Alias:** `S.screenUnderPoint`
+**Alias:** `S.screenUnderPoint` or `S.sup`
 
 ```javascript
 var screenObject = slate.screenUnderPoint({
@@ -365,7 +365,7 @@ Here is a description of [Expressions](https://github.com/jigish/slate/wiki/Expr
 
 Check whether the given point is off screen or not.
 
-**Alias:** `S.isPointOffScreen`
+**Alias:** `S.isPointOffScreen` or `S.pntoff`
 
 ```javascript
 var result = slate.isPointOffScreen({
@@ -384,7 +384,7 @@ Here is a description of [Expressions](https://github.com/jigish/slate/wiki/Expr
 
 Check whether the given rectangle is off screen or not.
 
-**Alias:** `S.isRectOffScreen`
+**Alias:** `S.isRectOffScreen` or `S.rectoff`
 
 ```javascript
 var result = slate.isRectOffScreen({
@@ -407,7 +407,7 @@ Here is a description of [Expressions](https://github.com/jigish/slate/wiki/Expr
 
 Cycle through each [screen](https://github.com/jigish/slate/wiki/Screen-Object).
 
-**Alias:** `S.eachScreen`
+**Alias:** `S.eachScreen` or `S.escreen`
 
 ```javascript
 slate.eachScreen(function(screenObject) {
