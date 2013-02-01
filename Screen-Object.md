@@ -28,6 +28,21 @@ var width = rect.width;
 var height = rect.height;
 ```
 
+### `visibleRect` ###
+
+**Alias:** `vrect`
+
+Return the rectangle that represents this Screen's visible location and size. This takes the menu bar and dock into account and will return the size and location of the screen without those components.
+
+```javascript
+// assuming screen is the Screen Object
+var rect = screen.rect();
+var topLeftX = rect.x;
+var topLeftY = rect.y;
+var width = rect.width;
+var height = rect.height;
+```
+
 ### `isMain` ###
 
 **Alias:** `main`
