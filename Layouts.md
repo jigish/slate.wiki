@@ -19,7 +19,7 @@ This will cause the layout with the name `layoutName` to be activated when Slate
 ### Layouts can also be used in the [`slate.operation`](https://github.com/jigish/slate/wiki/JavaScript-Configs#wiki-slate-operation) function along with the [`layout`](https://github.com/jigish/slate/wiki/Operations#wiki-layout) operation ###
 
 ```javascript
-var layoutOperation = slate.operation("layout", layoutName);
+var layoutOperation = slate.operation("layout", {"name": layoutName});
 ```
 
 This will create an operation that activates the layout with the name `layoutName`.
