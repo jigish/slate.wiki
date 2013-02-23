@@ -201,7 +201,7 @@ The following descriptions are for the JavaScript configs. If you are using the 
 
 #### <a name="undoOps"/>`undoOps` ####
 - **type:** String
-- **default:** `"activate-snapshot,chain,grid,layout,move,resize,sequence,shell"`
+- **default:** `"activate-snapshot,chain,grid,layout,move,push,nudge,corner,throw,resize,sequence,shell"`
 - The list of undoable operations. Any operation in this list will take a snapshot before activation to allow undoing it. This may decrease performance. Snapshots will only be taken if an undo operation exists in your config.
 
 #### <a name="switchIconSize"/>`switchIconSize` ####
