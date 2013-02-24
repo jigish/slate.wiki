@@ -1,6 +1,6 @@
 Events are used to execute functions when certain events happen. This page describes them in detail.
 
-## Usage
+# Usage #
 
 ```javascript
 slate.on(event, function(event) { // some events will pass another argument in addition to the event name
@@ -8,7 +8,7 @@ slate.on(event, function(event) { // some events will pass another argument in a
 });
 ```
 
-## Examples
+# Examples #
 
 ```javascript
 // When a window is opened, if the application is iTerm, move it to the screen's origin
@@ -24,91 +24,91 @@ slate.on("appHidden", function(event, app) {
 });
 ```
 
-## List of Events
+# List of Events #
 
 - [Window Related](#wiki-window-related)
 - [App Related](#wiki-app-related)
 - [Screen Related](#wiki-screen-related)
 
-### <a name="window-related"/>Window Related ###
+## <a name="window-related"/>Window Related ##
 
-#### `windowOpened` ####
+### `windowOpened` ###
 
 Fires when a window is opened (created).
 
 **Callback Parameters:** event name, window
 
-#### `windowClosed` ####
+### `windowClosed` ###
 
 Fires when a window is closed.
 
 **Callback Parameters:** event name, application
 
-#### `windowMoved` ####
+### `windowMoved` ###
 
 Fires when a window is moved.
 
 **Callback Parameters:** event name, window
 
-#### `windowResized` ####
+### `windowResized` ###
 
 Fires when a window is resized.
 
 **Callback Parameters:** event name, window
 
-#### `windowFocused` ####
+### `windowFocused` ###
 
 Fires when a window is focused.
 
 **Callback Parameters:** event name, window
 
-#### `windowTitleChanged` ####
+### `windowTitleChanged` ###
 
 Fires when a window's title has changed.
 
 **Callback Parameters:** event name, window
 
-### <a name="app-related"/>App Related ###
+## <a name="app-related"/>App Related ##
 
-#### `appOpened` ####
+### `appOpened` ###
 
 Fires when an app is opened (launched for the first time).
 
 **Callback Parameters:** event name, app
 
-#### `appClosed` ####
+### `appClosed` ###
 
 Fires when an app is closed (quit).
 
 **Callback Parameters:** event name, app
 
-#### `appHidden` ####
+### `appHidden` ###
 
 Fires when an app is hidden.
 
 **Callback Parameters:** event name, app
 
-#### `appUnhidden` ####
+### `appUnhidden` ###
 
 Fires when an app is unhidden.
 
 **Callback Parameters:** event name, app
 
-#### `appActivated` ####
+### `appActivated` ###
 
 Fires when an app is activated (gains focus).
 
 **Callback Parameters:** event name, app
 
-#### `appDeactivated` ####
+### `appDeactivated` ###
 
 Fires when an app is deactivated (loses focus).
 
 **Callback Parameters:** event name, app
 
-### <a name="screen-related"/>Screen Related ###
+## <a name="screen-related"/>Screen Related ##
 
-#### `screenConfigurationChanged` ####
+### `screenConfigurationChanged` ###
 
 Fires when the screen configuration has changed (monitor connected or disconnected).
 
