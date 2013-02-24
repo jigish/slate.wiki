@@ -221,6 +221,19 @@ var success = slate.source(filepath);
 - `success` - `true` if the file was sourced, `false` if not (an error occurred).
 - `filepath` - the complete path to the file to source. can have `"~/"` as a prefix. must be a string.
 
+### <a name="slate-on"/>`slate.on` ###
+
+Listen to an event.
+
+```javascript
+slate.on(event, callback);
+```
+
+- `event` - the name of the [event](https://github.com/jigish/slate/wiki/Events) to listen for.
+- `callback` - the function to execute when the [event](https://github.com/jigish/slate/wiki/Events) occurs.
+
+Here is an [in depth explanation of events](https://github.com/jigish/slate/wiki/Events).
+
 ## `slate` Info APIs ##
 
 ### `slate.shell` ###
