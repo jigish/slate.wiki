@@ -1,4 +1,4 @@
-Events are used to execute functions when certain events happen. This page describes them in detail.
+Events are used to execute functions when certain events happen. This page describes them in detail. Events are available in Slate versions 1.0.25 and above.
 
 # Usage #
 
