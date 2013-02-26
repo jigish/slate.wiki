@@ -123,8 +123,8 @@ Resize the window. You may use [Expressions](https://github.com/jigish/slate/wik
 ```javascript
 // assuming win is the Window Object
 var success = win.resize({
-  "x" : "screenSizeX",
-  "y" : 500
+  "width" : "screenSizeX",
+  "height" : 500
 });
 ```
 
