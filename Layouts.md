@@ -159,7 +159,7 @@ var rightChatBar = slate.operation("push", {
 var rightMain = slate.operation("push", {
   "screen" : rightScreenRef,
   "direction" : "right",
-  "stule" : "bar-resize:8*screenSizeX/9"
+  "style" : "bar-resize:8*screenSizeX/9"
 });
 
 // Create the layout itself
