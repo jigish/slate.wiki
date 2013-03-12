@@ -28,7 +28,7 @@ var pushLeft = slate.operation("push", {
 });
 var pushTop = slate.operation("push", {
   "direction" : "top",
-  "style" : "bar-resize:screenSizeX/2"
+  "style" : "bar-resize:screenSizeY/2"
 });
 var fullscreen = slate.operation("move", {
   "x" : "screenOriginX",
