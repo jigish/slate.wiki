@@ -8,7 +8,7 @@ The Application Object represents a currently running application.
 
 ### `pid` ###
 
-Return the Process Identifier of the Application.
+Return the name of the Application, as a string.
 
 ```javascript
 // assuming app is the Application Object
