@@ -628,7 +628,7 @@ var activateSnapshot = slate.operation("activate-snapshot", {
 });
 ```
 
-- `name` - the name of the snapshot to delete (same as the name in the `snapshot` operation)
+- `name` - the name of the snapshot to activate (same as the name in the `snapshot` operation)
 - `delete` - (optional) if `true` this will delete the snapshot after activating it (if the snapshot is a stack, it will pop the top snapshot off and keep the rest). if `undefined` or `false` the snapshot will be activated but not deleted. can be `undefined`, a Boolean or a function that returns a Boolean.
 
 #### Example ####
