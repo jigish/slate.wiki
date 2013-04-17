@@ -592,7 +592,7 @@ Global configs and:
 #### Delete a snapshot ####
 
 ```javascript
-var deleteSnapshot = slate.operation("activate-snapshot", {
+var deleteSnapshot = slate.operation("delete-snapshot", {
   "name" : name,
   "all" : all
 });
