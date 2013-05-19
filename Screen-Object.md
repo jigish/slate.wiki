@@ -36,7 +36,7 @@ Return the rectangle that represents this Screen's visible location and size. Th
 
 ```javascript
 // assuming screen is the Screen Object
-var rect = screen.rect();
+var rect = screen.visibleRect();
 var topLeftX = rect.x;
 var topLeftY = rect.y;
 var width = rect.width;
