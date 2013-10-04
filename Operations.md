@@ -150,7 +150,7 @@ var resize = slate.operation("resize", {
   "width" : "+10%",
   "height" : "+0"
 });
-slate.bind("right:ctrl", move);
+slate.bind("right:ctrl", resize);
 ```
 
 Will bind the keystroke ctrl+rightarrow to increase the width the current window by `10%` of the current screen size.
