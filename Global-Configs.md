@@ -30,7 +30,7 @@ The following descriptions are for the JavaScript configs. If you are using the 
 #### <a name="orderScreensLeftToRight"/>`orderScreensLeftToRight` ####
 - **type:** Boolean
 - **default:** `true`
-- When this is `true`, monitors will be ordered from left to right by X coordinate (if two X coordiates are the same, then the lowest Y coordinate will be first). When this is `false`, screens will be ordered according to the internal Mac OS X ordering which changes depending on which screen was plugged in first. If this is `false`, you can force ordering of screens by prefixing the screen ID with `ordered:`.
+- When this is `true`, monitors will be ordered from left to right by X coordinate (if two X coordinates are the same, then the lowest Y coordinate will be first). When this is `false`, screens will be ordered according to the internal Mac OS X ordering which changes depending on which screen was plugged in first. If this is `false`, you can force ordering of screens by prefixing the screen ID with `ordered:`.
 
 #### <a name="keyboardLayout"/>`keyboardLayout` ####
 - **type:** String. Must be one of `"dvorak"`, `"colemak"`, `"azerty"` or `"qwerty"`.
@@ -57,7 +57,7 @@ The following descriptions are for the JavaScript configs. If you are using the 
 #### <a name="focusCheckWidth"/>`focusCheckWidth` ####
 - **type:** Integer
 - **default:** `100`
-- The width (in pixels) of the rectangle used to check directions in the focus directive. Only used for right, left, up, above, down, and below directions. The larger this is, the futher away focus will check for adjacent windows. Consequently, the larger this is, the more irritatingly stupid focus can be.
+- The width (in pixels) of the rectangle used to check directions in the focus directive. Only used for right, left, up, above, down, and below directions. The larger this is, the further away focus will check for adjacent windows. Consequently, the larger this is, the more irritatingly stupid focus can be.
 
 #### <a name="focusCheckWidthMax"/>`focusCheckWidthMax` ####
 - **type:** Integer
@@ -77,7 +77,7 @@ The following descriptions are for the JavaScript configs. If you are using the 
 #### <a name="windowHintsWidth"/>`windowHintsWidth` ####
 - **type:** [Expression](https://github.com/jigish/slate/wiki/Expressions)
 - **default:** `"100"`
-- The width of the Window Hints ovelay in pixels. Please see [this page](https://github.com/jigish/slate/wiki/Expressions) for more information on expressions.
+- The width of the Window Hints overlay in pixels. Please see [this page](https://github.com/jigish/slate/wiki/Expressions) for more information on expressions.
 
 #### <a name="windowHintsHeight"/>`windowHintsHeight` ####
 - **type:** [Expression](https://github.com/jigish/slate/wiki/Expressions)
@@ -117,12 +117,12 @@ The following descriptions are for the JavaScript configs. If you are using the 
 #### <a name="windowHintsTopLeftX"/>`windowHintsTopLeftX` ####
 - **type:** String with Semicolon Separated Array of [Expressions](https://github.com/jigish/slate/wiki/Expressions)
 - **default:** `"(windowSizeX/2)-(windowHintsWidth/2);0"`
-- The X offset for window hints from the window's top left point (right is positive, left is negative). If `windowHintsIgnoreHiddenWindows` is set to `true`, the `hint` operation will try each expression in this array (using the Y coordinate from the same index in `windowHintsTopLeftY`) sequetially to see if it represents a point that is visible. The `hint` operation will display a hint at the first visible point. Note that the number of elements in this array *must* equal the number of elements in `windowHintsTopLeftY` or all `hint` bindings will fail validation.
+- The X offset for window hints from the window's top left point (right is positive, left is negative). If `windowHintsIgnoreHiddenWindows` is set to `true`, the `hint` operation will try each expression in this array (using the Y coordinate from the same index in `windowHintsTopLeftY`) sequentially to see if it represents a point that is visible. The `hint` operation will display a hint at the first visible point. Note that the number of elements in this array *must* equal the number of elements in `windowHintsTopLeftY` or all `hint` bindings will fail validation.
 
 #### <a name="windowHintsTopLeftY"/>`windowHintsTopLeftY` ####
 - **type:** String with Semicolon Separated Array of [Expressions](https://github.com/jigish/slate/wiki/Expressions)
 - **default:** `"(windowSizeY/2)-(windowHintsHeight/2);0"`
-- The Y offset for window hints from the window's top left point (down is positive, up is negative). If `windowHintsIgnoreHiddenWindows` is set to `true`, the `hint` operation will try each expression in this array (using the X coordinate from the same index in `windowHintsTopLeftX`) sequetially to see if it represents a point that is visible. The `hint` operation will display a hint at the first visible point. Note that the number of elements in this array *must* equal the number of elements in `windowHintsTopLeftX` or all `hint` bindings will fail validation.
+- The Y offset for window hints from the window's top left point (down is positive, up is negative). If `windowHintsIgnoreHiddenWindows` is set to `true`, the `hint` operation will try each expression in this array (using the X coordinate from the same index in `windowHintsTopLeftX`) sequentially to see if it represents a point that is visible. The `hint` operation will display a hint at the first visible point. Note that the number of elements in this array *must* equal the number of elements in `windowHintsTopLeftX` or all `hint` bindings will fail validation.
 
 #### <a name="windowHintsOrder"/>`windowHintsOrder` ####
 - **type:** String. Must be one of `"none"`, `"persist"`, `"leftToRight"`, or `"rightToLeft"`.
@@ -152,7 +152,7 @@ The following descriptions are for the JavaScript configs. If you are using the 
 #### <a name="windowHintsSpreadPadding"/>`windowHintsSpreadPadding` ####
 - **type:** Number
 - **default:** `20`
-- The pading between hint boxes which have been spread downwards.
+- The padding between hint boxes which have been spread downwards.
 
 #### <a name="snapshotTitleMatch"/>`snapshotTitleMatch` ####
 - **type:** String. Must be one of `"levenshtein"` or `"sequential"`.
@@ -240,7 +240,7 @@ The following descriptions are for the JavaScript configs. If you are using the 
 - The size of the rounded corners of the `switch` operation. Set this to `0` if you do not want rounded corners.
 
 #### <a name="switchOrientation"/>`switchOrientation` ####
-- **type:** String. Must be one of `"horiztonal"` or `"vertical"`.
+- **type:** String. Must be one of `"horizontal"` or `"vertical"`.
 - **default:** `"horizontal"`
 - Which direction to grow the application switcher.
 
@@ -287,4 +287,4 @@ The following descriptions are for the JavaScript configs. If you are using the 
 #### <a name="switchSelectedPadding"/>`switchSelectedPadding` ####
 - **type:** Number
 - **default:** `10`
-- The size of the padding betweeen the edge of the switch window and the edge of the selected app selected background.
+- The size of the padding between the edge of the switch window and the edge of the selected app selected background.
