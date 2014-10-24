@@ -104,7 +104,7 @@ var leftBottomLeft = slate.operation("move", {
   "x" : "screenOriginX",
   "y" : "screenOriginY+(screenSizeY/2)",
   "width" : "screenSizeX/2",
-  "height" "screenSizeY/2"
+  "height" : "screenSizeY/2"
 });
 var leftRight = slate.operation("push", {
   "screen" : leftScreenRef,
@@ -114,42 +114,42 @@ var leftRight = slate.operation("push", {
 var middleTopBar = slate.operation("bar", {
   "screen" : middleScreenRef,
   "direction" : "up",
-  "style" "bar-resize:screenSizeY/2"
+  "style" : "bar-resize:screenSizeY/2"
 });
 var middleTopRight = slate.operation("move", {
   "screen" : middleScreenRef,
   "x" : "screenOriginX+(screenSizeX/2)",
   "y" : "screenOriginY",
   "width" : "screenSizeX/2",
-  "height" "screenSizeY/2"
+  "height" : "screenSizeY/2"
 });
 var middleTopLeft = slate.operation("move", {
   "screen" : middleScreenRef,
   "x" : "screenOriginX",
   "y" : "screenOriginY",
   "width" : "screenSizeX/2",
-  "height" "screenSizeY/2"
+  "height" : "screenSizeY/2"
 });
 var middleBottomRight = slate.operation("move", {
   "screen" : middleScreenRef,
   "x" : "screenOriginX+(2*screenSizeX/3)",
   "y" : "screenOriginY+(screenSizeY/2)",
   "width" : "screenSizeX/3",
-  "height" "screenSizeY/2"
+  "height" : "screenSizeY/2"
 });
 var middleBottomMiddle = slate.operation("move", {
   "screen" : middleScreenRef,
   "x" : "screenOriginX+(screenSizeX/3)",
   "y" : "screenOriginY+(screenSizeY/2)",
   "width" : "screenSizeX/3",
-  "height" "screenSizeY/2"
+  "height" : "screenSizeY/2"
 });
 var middleBottomLeft = slate.operation("move", {
   "screen" : middleScreenRef,
   "x" : "screenOriginX",
   "y" : "screenOriginY+(screenSizeY/2)",
   "width" : "screenSizeX/3",
-  "height" "screenSizeY/2"
+  "height" : "screenSizeY/2"
 });
 var rightChatBar = slate.operation("push", {
   "screen" : rightScreenRef,
