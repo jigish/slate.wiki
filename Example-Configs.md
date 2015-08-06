@@ -48,6 +48,21 @@ alias full move screenOriginX;screenOriginY screenSizeX;screenSizeY
 
 ### Moving
 
+If you want to move a window you need the command "bind" with the keys you want to use. With that you need the command "alias" to set what you want to do with the key-combination. Here a example:
+
+```
+bind return:cmd,alt ${full}
+alias full move screenOriginX;screenOriginY screenSizeX;screenSizeY
+```
+
+What this code do:
+First, you set the keys you want to use for the command you want to have. In this example return, command and alt. The variable ${full} is later important for the "alias".
+
+Second, you define alias. "Alias full move" shows the program that you want to define the key-combination "full". "move" says that you want to move the window to a side to a screen, the command "corner" is the other side. You use corner when you want the window in a corner of your display.
+
+Third, you say where the window have to go. In this example you say "this window have to fill the complete display on the X- and Y-axis".
+
+The last two commands only says the size of your display where you want use the command.
 ### Resizing
 
 ### Focusing
