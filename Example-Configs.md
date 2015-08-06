@@ -40,6 +40,12 @@ In the example below the file has been saved to ~/scripts/makeFullScreen.scpt - 
 bind v:alt;cmd sequence shell wait path:~/scripts '/usr/bin/osascript -l AppleScript makeFullScreen.scpt Chrome false' | focus 'Chrome' | move screenOriginX;screenOriginY screenSizeX/2;screenSizeY
 ```
 
+If you want to resize the windows to use the full screen you can bind this alias:
+
+```
+alias full move screenOriginX;screenOriginY screenSizeX;screenSizeY
+```
+
 ### Moving
 
 ### Resizing
