@@ -52,19 +52,32 @@ If you want to move a window you need the command "bind" with the keys you want 
 
 ```
 bind return:cmd,alt ${full}
-alias full move screenOriginX;screenOriginY screenSizeX;screenSizeY
+
 ```
 
 What this code do:
-First, you set the keys you want to use for the command you want to have. In this example return, command and alt. The variable ${full} is later important for the "alias".
+You set the keys you want to use for the command you want to have. In this example return, command and alt. The variable ${full} is later important for the "alias".
 
-Second, you define alias. "Alias full move" shows the program that you want to define the key-combination "full". "move" says that you want to move the window to a side to a screen, the command "corner" is the other side. You use corner when you want the window in a corner of your display.
 
-Third, you say where the window have to go. In this example you say "this window have to fill the complete display on the X- and Y-axis".
-
-The last two commands only says the size of your display where you want use the command.
 ### Resizing
 
+To change the size you need the command "alias" like that:
+
+```
+alias full move screenOriginX;screenOriginY screenSizeX;screenSizeY
+```
+
+First, you define alias. "Alias full move" shows the program that you want to define the key-combination "full". "move" says that you want to move the window to a side to a screen, the command "corner" is the other side. You use corner when you want the window in a corner of your display.
+
+Second, you say where the window have to go. In this example you say "this window have to fill the complete display on the X- and Y-axis".
+
+The "screenOriginY/screenOriginX" command says that you want the full size of the Y-axis and X-axsis. You can even use "resize" that you want to change the display pixels like that:
+
+```
+alias topleft corner top-left resize:screenSizeX/2;resize:screenSizeY/2
+```
+
+"top-left" only shows us that it has to be on the top and on the left side.
 ### Focusing
 
 ### Automagic Stuff
