@@ -5,7 +5,7 @@ The following descriptions are for the JavaScript configs. If you are using the 
 #### <a name="defaultToCurrentScreen"/>`defaultToCurrentScreen` ####
 - **type:** Boolean
 - **default:** `false`
-- `true` causes all bindings to default to the current screen if the screen the reference does not exist. `false` causes only bindings that do not specify a screen to default to the current screen while bindings that reference screens that do not exist simply do nothing.
+- `true` causes all bindings to default to the current screen if the screen they reference does not exist. `false` causes only bindings that do not specify a screen to default to the current screen while bindings that reference screens that do not exist simply do nothing.
 
 #### <a name="repeatOnHoldOps"/>`repeatOnHoldOps` ####
 - **type:** String
