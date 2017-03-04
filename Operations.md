@@ -785,14 +785,14 @@ Global configs and:
 #### **BETA** - A Better Application Switcher ####
 
 ```javascript
-var switch = slate.operation("switch");
+var switcher = slate.operation("switch");
 ```
 
 #### Example ####
 
 ```javascript
-var switch = slate.operation("switch");
-slate.bind("tab:cmd", switch);
+var switcher = slate.operation("switch");
+slate.bind("tab:cmd", switcher);
 ```
 
 Will disable the default Mac OS X Application switcher and bind the keystroke cmd-tab to a better application switcher. Currently binding the switcher to cmd-tab is a bit buggy because of limitations on OS X's ability to detect cmd-tab keypresses (read: Apple doesn't want you to do that). Binding the switcher to another key combination will work fine.
