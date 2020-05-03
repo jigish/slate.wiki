@@ -80,7 +80,7 @@ slate.bind(keystroke, function(windowObject) {
 });
 ```
 
-- `win` - the currently focused [window object](https://github.com/jigish/slate/wiki/Window-Object).
+- `windowObject` - the currently focused [window object](https://github.com/jigish/slate/wiki/Window-Object).
 
 #### Available Configs ####
 
